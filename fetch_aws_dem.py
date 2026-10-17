@@ -43,6 +43,14 @@ def tile_url(lat, lon):
     return "https://copernicus-dem-30m.s3.amazonaws.com/%s/%s" % (stem, fname)
 
 
+def hav_km(a, b):
+    dlon = math.radians(b[0] - a[0])
+    dlat = math.radians(b[1] - a[1])
+    h = (math.sin(dlat / 2) ** 2 + math.cos(math.radians(a[1])) *
+         math.cos(math.radians(b[1])) * math.sin(dlon / 2) ** 2)
+    return 12742.0 * math.asin(math.sqrt(max(0.0, min(1.0, h))))
+
+
 def corridor_tiles(kml_path, margin):
     with open(kml_path, "r", encoding="utf-8") as f:
         txt = f.read()
@@ -54,6 +62,17 @@ def corridor_tiles(kml_path, margin):
                 pts.append((float(p[0]), float(p[1])))
     if not pts:
         raise ValueError("母版里没读到坐标")
+    # 先按约 5km 步长加密再算格子：直线长腿中间的格子不能漏（S1 空白补丁）
+    dense = [pts[0]]
+    for i in range(1, len(pts)):
+        d = hav_km(pts[i - 1], pts[i])
+        n = max(1, int(d // 5.0))
+        for k in range(1, n + 1):
+            t = k / (n + 1)
+            dense.append((pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t,
+                          pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t))
+        dense.append(pts[i])
+    pts = dense
     steps = int(math.ceil(margin)) + 1
     tiles = set()
     for lon, lat in pts:
