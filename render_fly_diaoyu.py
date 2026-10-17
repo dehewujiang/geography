@@ -19,6 +19,13 @@ OUT = os.path.join(BASE, "test_11_5s", "fly")
 W, S = 106.1, 29.7
 LON_SPAN, LAT_SPAN = 0.5, 0.5
 DEM_BASE, DEM_RANGE = 170.0, 780.0
+# 地板线（纸上公式，数来自备料 gdalinfo 实测：裁剪块最高 945 米）
+# 高度地板 = 沿线最高点 + 30 公里；巡航取 max(8万, 地板)；起点 = 巡航×1.5；安全下限 3万米
+CROP_MAX = 945.0
+FLOOR = CROP_MAX + 30000.0
+CRUISE = max(80000.0, FLOOR)
+DIVE_START = CRUISE * 1.5
+HARD_MIN = 30000.0
 DIAOYU = (106.36, 29.96)
 FRAMES = 60
 
@@ -99,8 +106,16 @@ trk.target = focus
 trk.track_axis = "TRACK_NEGATIVE_Z"
 trk.up_axis = "UP_Y"
 
-p0 = (mx - 5000.0, my - 42000.0, 62000.0)
-p1 = (mx + 3000.0, my - 14000.0, 22000.0)
+# 钥匙帧高度全按纸算，渲前断言：任一低于 max(地板, 3万) 就报错不渲
+p0 = (mx - 5000.0, my - 42000.0, DIVE_START)
+p1 = (mx + 3000.0, my - 14000.0, CRUISE)
+_gate = min(p0[2], p1[2])
+_need = max(FLOOR, HARD_MIN)
+if _gate < _need:
+    print("地板线没过：最低钥匙帧 %.0f 米，要 ≥%.0f 米（地板 %.0f/下限 %.0f），不渲" % (
+        _gate, _need, FLOOR, HARD_MIN))
+    sys.exit(11)
+print("[卡口] 地板 %.0f 米｜巡航 %.0f 米｜起点 %.0f 米，全过" % (FLOOR, CRUISE, DIVE_START))
 scene = bpy.context.scene
 scene.camera = cam
 for f in (1, FRAMES):
