@@ -1,0 +1,332 @@
+{
+    "modelVersion": 17,
+    "settings": {
+        "name": "01b_开场俯冲",
+        "frameRate": 30,
+        "dimensions": {
+            "width": 1920,
+            "height": 1080
+        },
+        "duration": 195,
+        "timeFormat": "frames"
+    },
+    "scenes": [
+        {
+            "world": {
+                "kmls": []
+            },
+            "animationModel": {
+                "roving": true,
+                "logarithmic": false,
+                "groupedPosition": true
+            },
+            "duration": 195,
+            "attributes": [
+                {
+                    "type": "cameraGroup",
+                    "inTimeline": true,
+                    "attributes": [
+                        {
+                            "type": "cameraPositionGroup",
+                            "inTimeline": true,
+                            "attributes": [
+                                {
+                                    "type": "longitude",
+                                    "value": {
+                                        "minValueRange": -180.0,
+                                        "maxValueRange": 180.0,
+                                        "relative": 0.7916666666666666
+                                    },
+                                    "keyframes": [
+                                        {
+                                            "time": 0.0,
+                                            "value": 0.7916666666666666,
+                                            "transitionOut": {
+                                                "x": 0.066,
+                                                "y": 0.0,
+                                                "influence": 0.5,
+                                                "type": "auto"
+                                            }
+                                        },
+                                        {
+                                            "time": 0.47129777105911,
+                                            "value": 0.7884916666666666
+                                        },
+                                        {
+                                            "time": 1.0,
+                                            "value": 0.7876916666666667,
+                                            "transitionIn": {
+                                                "x": -0.066,
+                                                "y": 0.0,
+                                                "influence": 0.5,
+                                                "type": "auto"
+                                            }
+                                        }
+                                    ],
+                                    "intimeline": true
+                                },
+                                {
+                                    "type": "latitude",
+                                    "value": {
+                                        "minValueRange": -89.9999,
+                                        "maxValueRange": 89.9999,
+                                        "relative": 0.6944446604940672
+                                    },
+                                    "keyframes": [
+                                        {
+                                            "time": 0.0,
+                                            "value": 0.6944446604940672,
+                                            "transitionOut": {
+                                                "x": 0.066,
+                                                "y": 0.0,
+                                                "influence": 0.5,
+                                                "type": "auto"
+                                            }
+                                        },
+                                        {
+                                            "time": 0.47129777105911,
+                                            "value": 0.6965335517039464
+                                        },
+                                        {
+                                            "time": 1.0,
+                                            "value": 0.6903613226236918,
+                                            "transitionIn": {
+                                                "x": -0.066,
+                                                "y": 0.0,
+                                                "influence": 0.5,
+                                                "type": "auto"
+                                            }
+                                        }
+                                    ],
+                                    "intimeline": true
+                                },
+                                {
+                                    "type": "altitude",
+                                    "value": {
+                                        "minValueRange": -500.0,
+                                        "maxValueRange": 65117481.0,
+                                        "relative": 0.10750486873971107,
+                                        "logarithmic": false
+                                    },
+                                    "keyframes": [
+                                        {
+                                            "time": 0.0,
+                                            "value": 0.10750486873971107
+                                        },
+                                        {
+                                            "time": 0.47129777105911,
+                                            "value": 0.0020040547633072346
+                                        },
+                                        {
+                                            "time": 1.0,
+                                            "value": 0.0020040547633072346
+                                        }
+                                    ],
+                                    "intimeline": true
+                                }
+                            ]
+                        },
+                        {
+                            "type": "cameraTargetEffect",
+                            "attributes": [
+                                {
+                                    "type": "enabled",
+                                    "value": {}
+                                },
+                                {
+                                    "type": "poi",
+                                    "attributes": [
+                                        {
+                                            "type": "longitudePOI",
+                                            "value": {}
+                                        },
+                                        {
+                                            "type": "latitudePOI",
+                                            "value": {}
+                                        },
+                                        {
+                                            "type": "altitudePOI",
+                                            "value": {
+                                                "logarithmic": false
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "influence",
+                                    "value": {}
+                                }
+                            ]
+                        },
+                        {
+                            "type": "cameraRotationGroup",
+                            "inTimeline": true,
+                            "attributes": [
+                                {
+                                    "type": "rotationX",
+                                    "value": {
+                                        "minValueRange": 0.0,
+                                        "maxValueRange": 360.0,
+                                        "relative": 0.8109037687220043
+                                    },
+                                    "keyframes": [
+                                        {
+                                            "time": 0.0,
+                                            "value": 0.8109037687220043,
+                                            "transitionOut": {
+                                                "x": 0.066,
+                                                "y": 0.0,
+                                                "influence": 0.5,
+                                                "type": "auto"
+                                            }
+                                        },
+                                        {
+                                            "time": 0.47129777105911,
+                                            "value": 0.5333719563580374,
+                                            "transitionIn": {
+                                                "x": -0.066,
+                                                "y": 0.0,
+                                                "influence": 0.5,
+                                                "type": "auto"
+                                            }
+                                        }
+                                    ],
+                                    "intimeline": true
+                                },
+                                {
+                                    "type": "rotationY",
+                                    "value": {
+                                        "minValueRange": 0.0,
+                                        "maxValueRange": 180.0,
+                                        "relative": 0.0
+                                    },
+                                    "keyframes": [
+                                        {
+                                            "time": 0.0,
+                                            "value": 0.0
+                                        },
+                                        {
+                                            "time": 0.47129777105911,
+                                            "value": 0.03333333333333333
+                                        },
+                                        {
+                                            "time": 1.0,
+                                            "value": 0.07222222222222222
+                                        }
+                                    ],
+                                    "intimeline": true
+                                },
+                                {
+                                    "type": "rotationZ",
+                                    "value": {}
+                                }
+                            ]
+                        },
+                        {
+                            "type": "cameraLensGroup",
+                            "attributes": [
+                                {
+                                    "type": "fov",
+                                    "value": {}
+                                },
+                                {
+                                    "type": "exposure",
+                                    "value": {}
+                                },
+                                {
+                                    "type": "aperture",
+                                    "value": {}
+                                },
+                                {
+                                    "type": "minFocusLength",
+                                    "value": {}
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "environmentGroup",
+                    "attributes": [
+                        {
+                            "type": "sunGroup",
+                            "attributes": [
+                                {
+                                    "type": "sunVisibility",
+                                    "value": {}
+                                },
+                                {
+                                    "type": "worldTime",
+                                    "value": {
+                                        "relative": 0.8
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "cloudGroup",
+                            "attributes": [
+                                {
+                                    "type": "cloudVisibility",
+                                    "value": {}
+                                },
+                                {
+                                    "type": "cloudopacity",
+                                    "value": {}
+                                },
+                                {
+                                    "type": "cloudheight",
+                                    "value": {}
+                                },
+                                {
+                                    "type": "clouddate",
+                                    "value": {
+                                        "relative": 0.9545454545454546
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "starsPlanetsGroup",
+                            "attributes": [
+                                {
+                                    "type": "starsEnabled",
+                                    "value": {}
+                                }
+                            ]
+                        },
+                        {
+                            "type": "seawaterGroup",
+                            "attributes": [
+                                {
+                                    "type": "seawater",
+                                    "value": {}
+                                },
+                                {
+                                    "type": "influence",
+                                    "value": {
+                                        "relative": 1
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "buildingsEnabled",
+                            "value": {}
+                        }
+                    ]
+                }
+            ],
+            "cameraExport": {
+                "logarithmic": false,
+                "modelVersion": 2
+            }
+        }
+    ],
+    "playbackManager": {
+        "range": {
+            "start": 0,
+            "end": 195
+        }
+    }
+}

@@ -1,6 +1,4 @@
 {
-  "level": "L3",
-  "review_tier": "B",
-  "review_scope": "spot",
-  "level_reason": "新增 Blender 引擎管线（引擎/build_scene.py、shotlib.py、preflight/render/verify 脚本）与外部 DEM 依赖；跨机器渲染；不改现有 GES 代码，但属新依赖、高不确定，按 L3。"
+  "level": "L2",
+  "level_reason": "改 make_video_assets.py 的 CLIPS 表（01 拆 01a/01b，新增两组 GES 素材）并修 引擎/benchmark.ps1（UTF-8 BOM/错误处理）；单模块脚本、可回退，verify PASS；无不可逆数据删除、无对外接口。"
 }

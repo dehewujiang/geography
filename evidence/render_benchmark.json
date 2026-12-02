@@ -1,0 +1,50 @@
+{
+    "timestamp":  "2026-12-02T17:35:15",
+    "computer":  "LINBOLIN",
+    "blender":  "D:\\blender\\blender-5.2.2-windows-x64\\blender.exe",
+    "draft_config":  "引擎\\shot_11_draft.json",
+    "final_config":  "引擎\\shot_11.json",
+    "out":  "D:\\数字资产\\粮库_军事密码\\渲染产物\\蒙古大迂回\\11_终章_试片\\benchmark",
+    "results":  [
+                    {
+                        "name":  "draft_1f",
+                        "config":  "引擎\\shot_11_draft.json",
+                        "frames":  1,
+                        "scale":  0.5,
+                        "seconds":  5.3,
+                        "seconds_per_frame":  5.338,
+                        "exit_code":  0,
+                        "command":  "-b -P D:\\00_Project\\geography\\引擎\\build_scene.py -- --config 引擎\\shot_11_draft.json --stage synthetic --out D:\\数字资产\\粮库_军事密码\\渲染产物\\蒙古大迂回\\11_终章_试片\\benchmark\\draft_1f --scale 0.5 --frames 1"
+                    },
+                    {
+                        "name":  "final_1f",
+                        "config":  "引擎\\shot_11.json",
+                        "frames":  1,
+                        "scale":  1,
+                        "seconds":  7.3,
+                        "seconds_per_frame":  7.253,
+                        "exit_code":  0,
+                        "command":  "-b -P D:\\00_Project\\geography\\引擎\\build_scene.py -- --config 引擎\\shot_11.json --stage synthetic --out D:\\数字资产\\粮库_军事密码\\渲染产物\\蒙古大迂回\\11_终章_试片\\benchmark\\final_1f --scale 1.0 --frames 1"
+                    },
+                    {
+                        "name":  "final_10f",
+                        "config":  "引擎\\shot_11.json",
+                        "frames":  10,
+                        "scale":  1,
+                        "seconds":  14.3,
+                        "seconds_per_frame":  1.433,
+                        "exit_code":  0,
+                        "command":  "-b -P D:\\00_Project\\geography\\引擎\\build_scene.py -- --config 引擎\\shot_11.json --stage synthetic --out D:\\数字资产\\粮库_军事密码\\渲染产物\\蒙古大迂回\\11_终章_试片\\benchmark\\final_10f --scale 1.0 --frames 1,30,60,90,120,150,180,210,240,300"
+                    },
+                    {
+                        "name":  "draft_300f",
+                        "config":  "引擎\\shot_11_draft.json",
+                        "frames":  300,
+                        "scale":  0.5,
+                        "seconds":  96.8,
+                        "seconds_per_frame":  0.323,
+                        "exit_code":  0,
+                        "command":  "-b -P D:\\00_Project\\geography\\引擎\\build_scene.py -- --config 引擎\\shot_11_draft.json --stage synthetic --out D:\\数字资产\\粮库_军事密码\\渲染产物\\蒙古大迂回\\11_终章_试片\\benchmark\\draft_300f --scale 0.5 --render"
+                    }
+                ]
+}

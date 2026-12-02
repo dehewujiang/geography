@@ -1,4 +1,4 @@
-<#
+﻿<#
 benchmark.ps1 — 目标机渲染基准（只测速，不改参数）
 
 用法（项目根目录）：
@@ -23,7 +23,7 @@ param(
     [string]$FinalConfig = "引擎\shot_11.json"
 )
 
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"
 $root = (Get-Location).Path
 $scene = Join-Path $root "引擎\build_scene.py"
 $evidence = Join-Path $root "evidence"
@@ -59,7 +59,7 @@ function Invoke-Bench {
     $frameCount = if ($Render) { 300 } else { ($Frames -split ",").Count }
     Write-Host "=== $Name : $frameCount frame(s), scale $Scale ==="
     $sw = [System.Diagnostics.Stopwatch]::StartNew()
-    & $Blender @blenderArgs 2>&1 | Tee-Object -FilePath $log -Append
+    & $Blender @blenderArgs 2>&1 | Tee-Object -FilePath $log -Append | Out-Host
     $code = $LASTEXITCODE
     $sw.Stop()
 
@@ -99,3 +99,5 @@ $outPath = Join-Path $evidence "render_benchmark.json"
 $json = $payload | ConvertTo-Json -Depth 6
 [System.IO.File]::WriteAllText($outPath, $json, (New-Object System.Text.UTF8Encoding($false)))
 Write-Host "Wrote $outPath"
+$failed = $results | Where-Object { $_.Contains("exit_code") -and $_.exit_code -ne 0 }
+if ($failed) { exit 1 }

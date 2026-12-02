@@ -1,0 +1,49 @@
+{
+    "timestamp":  "2026-12-02T17:24:57",
+    "computer":  "LINBOLIN",
+    "blender":  {
+                    "path":  "D:\\blender\\blender-5.2.2-windows-x64\\blender.exe",
+                    "python_expr":  "VERSION=5.2.2 LTS\nENGINES=BLENDER_EEVEE\nBlender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)\n\nBlender quit",
+                    "version":  "Blender 5.2.2 LTS | \tbuild date: 2026-09-15"
+                },
+    "gpu":  [
+                {
+                    "Name":  "NVIDIA GeForce RTX 2050",
+                    "DriverVersion":  "32.0.15.9671",
+                    "AdapterRAM":  4293918720
+                },
+                {
+                    "Name":  "Intel(R) Iris(R) Xe Graphics",
+                    "DriverVersion":  "32.0.101.7088",
+                    "AdapterRAM":  2147479552
+                }
+            ],
+    "ffmpeg":  "NOT FOUND",
+    "ffprobe":  "NOT FOUND",
+    "disks":  [
+                  {
+                      "Name":  "C",
+                      "Used":  214289264640,
+                      "Free":  270427570176,
+                      "Root":  "C:\\"
+                  },
+                  {
+                      "Name":  "D",
+                      "Used":  88403406848,
+                      "Free":  448466452480,
+                      "Root":  "D:\\"
+                  }
+              ],
+    "fonts":  {
+                  "SourceHanSansSC-Regular.otf":  false,
+                  "NotoSansCJKsc-Regular.otf":  false,
+                  "msyh.ttc":  true,
+                  "simhei.ttf":  true
+              },
+    "qgis":  {
+                 "command":  null,
+                 "dirs":  [
+                              "C:\\Program Files\\QGIS 3.10"
+                          ]
+             }
+}
