@@ -1,0 +1,6 @@
+{
+  "level": "L3",
+  "review_tier": "B",
+  "review_scope": "spot",
+  "level_reason": "新增 Blender 引擎管线（引擎/build_scene.py、shotlib.py、preflight/render/verify 脚本）与外部 DEM 依赖；跨机器渲染；不改现有 GES 代码，但属新依赖、高不确定，按 L3。"
+}
