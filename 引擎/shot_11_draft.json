@@ -1,0 +1,75 @@
+{
+  "_note": "草稿配置：4 采样 / 256 网格，只用于迭代；交付用 shot_11.json。",
+  "base": "11_终章",
+  "cam": [
+    [
+      107.8,
+      33.3
+    ],
+    [
+      106.9,
+      31.5
+    ],
+    [
+      106.36,
+      29.96
+    ]
+  ],
+  "alts": [
+    280000,
+    200000,
+    360000
+  ],
+  "tilts": [
+    35,
+    35,
+    18
+  ],
+  "source_dur_frames": 330,
+  "source_fps": 30,
+  "fps": 30,
+  "frames": 300,
+  "width": 1080,
+  "height": 1920,
+  "exaggeration": 2.5,
+  "terrain": {
+    "mode": "synthetic",
+    "subdiv": 256,
+    "noise_scale": 200000.0,
+    "noise_depth": 4,
+    "displace_strength": 12000.0
+  },
+  "dem": {
+    "min_m": 0.0,
+    "max_m": 8000.0
+  },
+  "route": {
+    "highlight": [
+      "金牛道",
+      "米仓道"
+    ],
+    "bevel_depth": 350.0,
+    "z_offset": 600.0
+  },
+  "marker": {
+    "name": "钓鱼城",
+    "lon": 106.36,
+    "lat": 29.96,
+    "radius": 8000.0,
+    "pin_height": 30000.0
+  },
+  "camera": {
+    "lens_mm": 35.0,
+    "sensor_mm": 24.0,
+    "clip_start": 1000.0,
+    "clip_end": 5000000.0
+  },
+  "render": {
+    "engine": "auto",
+    "samples": 4,
+    "format": "PNG",
+    "color_mode": "RGBA",
+    "color_depth": "8",
+    "compression": 15
+  }
+}

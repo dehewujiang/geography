@@ -17,6 +17,10 @@
 | `build_scene.py` | Blender 场景构建 + 渲染 |
 | `verify_slice.py` | 用 ffprobe 校验 1080×1920 / 30fps / 10s / 300 帧 |
 | `render_slice.ps1` | 目标机一键渲染封装 |
+| `shot_11_draft.json` | 草稿低配（4 采样/256 网格），只用于迭代，不用于交付 |
+| `benchmark.ps1` | 目标机渲染基准，输出 `evidence/render_benchmark.json` |
+| `风格卡.md` | 风格三旋钮 + 组合矩阵 + 试衣间 |
+| `风格圣经.md` | 色板/对比/禁用/自查/Blender 参数注入块 |
 
 ## 第一次跑（目标机）
 
@@ -44,6 +48,24 @@ powershell -ExecutionPolicy Bypass -File 引擎\render_slice.ps1 `
 - 结尾拉起是否“松开”。
 
 三帧不对，先别全量渲染。
+
+## 渲染基准（目标机，先做）
+
+目的：分清“单次成片”和“反复迭代”，定草稿/正式两档。`shot_11_draft.json` 是 `shot_11.json` 的低配副本（4 采样、256 网格），只用于草稿，不用于交付。
+
+```powershell
+powershell -ExecutionPolicy Bypass -File 引擎\benchmark.ps1 `
+  -Blender "C:\...\blender.exe" `
+  -Out "D:\数字资产\粮库_军事密码\渲染产物\蒙古大迂回\11_终章_试片\benchmark"
+```
+
+它会跑：草稿 1 帧、正式 1 帧、正式 10 帧、草稿 300 帧；结果写 `evidence\render_benchmark.json`，日志写 `evidence\render_benchmark.log`。把 JSON 发回。
+
+判读：
+
+- 草稿 300 帧 ≤10 分钟、正式 300 帧 ≤60 分钟 → 两档可用；
+- 正式 >60 分钟 → 先降采样/网格，再考虑换机器；
+- 场景构建时间 > 渲染时间 → 先优化 `terrain_height`/网格，不急着换引擎。
 
 ## 全量渲染
 
