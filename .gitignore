@@ -1,3 +1,7 @@
 .env.local
 __pycache__/
 *.part
+
+.omo/
+evidence/
+向东看大海.mp4
