@@ -4,6 +4,10 @@ build_scene.py — Blender 10 秒竖屏试片：场景构建 + 渲染
 
 [INPUT]: --config 引擎/shot_11.json；--stage synthetic|dem；--heightmap（dem 时必填）；
          --frames 1,150,300（预览单帧）；--render（全量动画）；--out 输出目录；--scale 预览缩放
+         可选新字段（向后兼容，缺省=旧行为）：
+         cfg.camera.projection = "perspective"（默认）| "ortho"；
+         cfg.camera.ortho_scale（ortho 时可选，缺省按 terrain_extent 自动估算）；
+         cfg.route.grow = {"<母版地标关键字>": {"start_frame": int, "end_frame": int}}（缺省不生长，整条常显）。
 [OUTPUT]: <out>/preview/preview_XXXX.png 或 <out>/frames/frame_XXXX.png
 [POS]: 目标机 Blender 内运行：
         blender -b -P 引擎/build_scene.py -- --config 引擎/shot_11.json --stage synthetic --out D:\...\11_终章_试片
@@ -12,6 +16,10 @@ build_scene.py — Blender 10 秒竖屏试片：场景构建 + 渲染
   - GES tilt：0=垂直俯瞰，90=平视；Blender 相机 rotation_euler=(radians(tilt), 0, radians(-heading))。
   - 相机 clip_end 必须放大（默认 1000 会裁掉地形）。
   - 合成地形只用 Clouds+Displace，不逐点写 fBm；真 DEM 走 --stage dem + QGIS 导出的 16-bit PNG。
+  - 剖面（ADR-013）：camera.projection="ortho" 时 cam_data.type=ORTHO，不再用 lens/sensor；
+    tilt=90 给水平侧视，配合 ortho 即为"地形本体侧面"剖面，不需要从 DEM 二次推导轮廓。
+  - 路线生长：用 Curve.bevel_factor_end 做 0→1 关键帧（Blender 内置机制，不装任何依赖）；
+    bevel_factor_start 恒为 0，只动 end，所以线永远从起点往终点画，不会倒着长。
 """
 import argparse
 import json
@@ -188,6 +196,14 @@ def terrain_extent(cfg):
     return min(extent, 3000000.0), center
 
 
+def _auto_ortho_scale(cfg):
+    """未显式给 camera.ortho_scale 时的兜底：按 terrain_extent() 估算，留出边距避免剖面顶到画幅边缘。
+    注意 perspective 专用的 terrain_extent() 里引用了 camera.sensor_mm/lens_mm 做视锥估算——
+    ortho 配置仍需保留这两个字段（哪怕用不到渲染），否则这里会 KeyError。"""
+    extent, _center = terrain_extent(cfg)
+    return extent * 0.6
+
+
 def create_synthetic_terrain(scene, cfg, extent, center):
     terrain_cfg = cfg["terrain"]
     bpy.ops.mesh.primitive_grid_add(
@@ -273,9 +289,44 @@ def clear_terrain_cache():
     _TERRAIN_CACHE.clear()
 
 
+def _match_grow_spec(grow_cfg, name):
+    """按母版地标名里的关键字匹配 route.grow 配置；没配置或没命中都返回 None（不生长，整条常显，向后兼容旧 config）。"""
+    if not grow_cfg:
+        return None
+    for keyword, spec in grow_cfg.items():
+        if keyword in name:
+            return spec
+    return None
+
+
+def _apply_route_growth(curve, spec, total_frames):
+    """路线生长：用 Curve.bevel_factor_end 做 0→1 关键帧（Blender 内置曲线属性，零依赖）。
+    bevel_factor_start 恒为 0，只动 end，保证线永远从起点往终点画，不会倒着长、也不会两头同时长。
+    spec 可省略 start_frame/end_frame，缺省为整个片段时长内画完（第 1 帧到最后一帧）。"""
+    start_frame = float(spec.get("start_frame", 1))
+    end_frame = float(spec.get("end_frame", total_frames))
+    curve.bevel_factor_mapping_start = "SPLINE"
+    curve.bevel_factor_mapping_end = "SPLINE"
+    curve.bevel_factor_start = 0.0
+    curve.bevel_factor_end = 0.0
+    curve.keyframe_insert(data_path="bevel_factor_end", frame=start_frame)
+    curve.bevel_factor_end = 1.0
+    curve.keyframe_insert(data_path="bevel_factor_end", frame=end_frame)
+    if curve.animation_data and curve.animation_data.action:
+        try:
+            for fcurve in curve.animation_data.action.fcurves:
+                for keyframe in fcurve.keyframe_points:
+                    keyframe.interpolation = "LINEAR"
+        except AttributeError:
+            # Blender 4.4+ slotted actions：fcurves 可能不在这，默认插值即可。
+            pass
+
+
 def create_route_objects(scene, cfg, places, terrain_obj):
     highlight = cfg["route"]["highlight"]
+    grow_cfg = cfg["route"].get("grow", {})
     lon0, lat0 = cfg["cam"][0]
+    growth_report = []
     for name, place in places.items():
         coords = place["coords"]
         if len(coords) < 2:
@@ -295,6 +346,14 @@ def create_route_objects(scene, cfg, places, terrain_obj):
         obj = bpy.data.objects.new(f"Route_{name}", curve)
         scene.collection.objects.link(obj)
         obj.data.materials.append(route_material(is_high))
+
+        grow_spec = _match_grow_spec(grow_cfg, name)
+        if grow_spec:
+            _apply_route_growth(curve, grow_spec, cfg["frames"])
+            growth_report.append({"name": name, "curve": curve,
+                                   "start_frame": float(grow_spec.get("start_frame", 1)),
+                                   "end_frame": float(grow_spec.get("end_frame", cfg["frames"]))})
+    return growth_report
 
 
 def create_marker(scene, cfg, terrain_obj):
@@ -326,11 +385,20 @@ def create_camera(scene, cfg, terrain_obj):
     cam_obj = bpy.data.objects.new("Camera", cam_data)
     scene.collection.objects.link(cam_obj)
     scene.camera = cam_obj
-    cam_data.lens = cfg["camera"]["lens_mm"]
-    cam_data.sensor_fit = "VERTICAL"
-    cam_data.sensor_height = cfg["camera"]["sensor_mm"]
-    cam_data.clip_start = cfg["camera"]["clip_start"]
-    cam_data.clip_end = cfg["camera"]["clip_end"]
+
+    camera_cfg = cfg["camera"]
+    projection = camera_cfg.get("projection", "perspective")
+    if projection == "ortho":
+        # ADR-013：剖面＝正交侧视。不设 lens/sensor，orthographic 用 ortho_scale 控制可视宽度；
+        # 配合 shot_11.json 里的 tilts=90（水平）即为地形本体侧面，天然保真、不需要从 DEM 二次推导轮廓。
+        cam_data.type = "ORTHO"
+        cam_data.ortho_scale = camera_cfg.get("ortho_scale") or _auto_ortho_scale(cfg)
+    else:
+        cam_data.lens = camera_cfg["lens_mm"]
+        cam_data.sensor_fit = "VERTICAL"
+        cam_data.sensor_height = camera_cfg["sensor_mm"]
+    cam_data.clip_start = camera_cfg["clip_start"]
+    cam_data.clip_end = camera_cfg["clip_end"]
 
     cam = cfg["cam"]
     alts = cfg["alts"]
@@ -363,6 +431,54 @@ def create_camera(scene, cfg, terrain_obj):
             # Blender 4.4+ slotted actions: fcurves may live elsewhere; default interpolation is fine.
             pass
     return cam_obj
+
+
+def dump_geometry_check(scene, cfg, cam_obj, route_growth, out_dir):
+    """几何自检导出（2026-12-03 新增，补"容器规格层→(真空)→语义呈现层"中间那段）。
+    渲染前把场景实际的几何状态写成 sidecar JSON，供不依赖 bpy 的 verify_geometry.py 脱离 Blender 单独核对。
+    只记录构建流程里已经确定的实际值，不在这里做判断——判断逻辑全部放在 verify_geometry.py，
+    这样本函数改动不会影响 create_camera/create_route_objects 的既有行为（向后兼容）。"""
+    camera_cfg = cfg["camera"]
+    cam_data = cam_obj.data
+    cam_keyframes = []
+    cam_points = cfg["cam"]
+    lon0, lat0 = cam_points[0]
+    heads = shotlib.heading_sequence(cam_points)
+    times = shotlib.sample_times(cam_points, cfg["frames"])
+    for index in range(len(cam_points)):
+        frame = 1.0 + times[index] * (cfg["frames"] - 1)
+        scene.frame_set(round(frame))
+        cam_keyframes.append({
+            "frame": frame,
+            "location": list(cam_obj.location),
+            "rotation_euler_deg": [math.degrees(v) for v in cam_obj.rotation_euler],
+            "expect_heading_deg": heads[index],
+        })
+    routes_grow = []
+    for item in route_growth:
+        scene.frame_set(round(item["start_frame"]))
+        at_start = item["curve"].bevel_factor_end
+        scene.frame_set(round(item["end_frame"]))
+        at_end = item["curve"].bevel_factor_end
+        routes_grow.append({
+            "name": item["name"], "start_frame": item["start_frame"], "end_frame": item["end_frame"],
+            "bevel_factor_end_at_start": at_start, "bevel_factor_end_at_end": at_end,
+        })
+    report = {
+        "camera": {
+            "projection": cam_data.type,  # 'ORTHO' or 'PERSP'
+            "ortho_scale": getattr(cam_data, "ortho_scale", None) if cam_data.type == "ORTHO" else None,
+            "lon0": lon0, "lat0": lat0,
+            "keyframes": cam_keyframes,
+        },
+        "routes_grow": routes_grow,
+    }
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "geometry_check.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(report, f, ensure_ascii=False, indent=2)
+    print(f"geometry check dumped -> {path}")
+    return path
 
 
 def setup_world(scene):
@@ -410,15 +526,17 @@ def main():
     setup_sun(scene)
 
     project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    places = shotlib.parse_master(os.path.join(project_root, "蒙古大迂回_三路路线.kml"))
+    theme_dir = os.path.join(project_root, "主题", os.environ.get("GEO_THEME", "中央帝国的军事密码"))
+    places = shotlib.parse_master(os.path.join(theme_dir, "母版.kml"))
     extent, center = terrain_extent(cfg)
     if args.stage == "dem":
         terrain = create_dem_terrain(scene, cfg, args.heightmap, extent, center)
     else:
         terrain = create_synthetic_terrain(scene, cfg, extent, center)
-    create_route_objects(scene, cfg, places, terrain)
+    route_growth = create_route_objects(scene, cfg, places, terrain)
     create_marker(scene, cfg, terrain)
-    create_camera(scene, cfg, terrain)
+    cam_obj = create_camera(scene, cfg, terrain)
+    dump_geometry_check(scene, cfg, cam_obj, route_growth, args.out)
     clear_terrain_cache()
 
     if args.frames:

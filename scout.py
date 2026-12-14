@@ -19,7 +19,8 @@ import subprocess
 import sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-MASTER = os.path.join(BASE, "蒙古大迂回_三路路线.kml")
+THEME_DIR = os.path.join(BASE, "主题", os.environ.get("GEO_THEME", "中央帝国的军事密码"))
+MASTER = os.path.join(THEME_DIR, "母版.kml")
 GRAIN = os.environ.get("GRAIN_ROOT", r"D:\数字资产\粮库_军事密码")
 DEM_DIR = os.path.join(GRAIN, "DEM_Copernicus_GLO30", "蒙古大迂回")
 RIVER_SHP = os.path.join(
@@ -99,7 +100,7 @@ def turn_deg(a, b, c):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="勘景引擎v2+地理摘要v1")
-    ap.add_argument("--out", default=os.path.join(BASE, "分集", "11_终章"))
+    ap.add_argument("--out", default=os.path.join(THEME_DIR, "分集", "11_终章"))
     args = ap.parse_args(argv)
     for tool in (LI, MERGE):
         if not os.path.exists(tool):

@@ -13,6 +13,7 @@
 | `preflight.ps1` | 目标机体检：Blender 版本/引擎、GPU、ffmpeg、磁盘、字体、QGIS |
 | `shot_11.json` | 镜头参数（由导出器生成，不手改） |
 | `shotlib.py` | 纯几何/时间函数（与 `make_video_assets.py` 逐值一致） |
+| （2026-12-03 新增）`shot_11.json` 可选字段 | `camera.projection="ortho"`（S06剖面，ADR-013）+ `route.grow`（S05/S10路线生长）；缺省不启用，不影响已验证的终章基准；代码已写，**未在目标机渲染验证** |
 | `test_shotlib.py` | 一致性测试：`python 引擎/test_shotlib.py` |
 | `build_scene.py` | Blender 场景构建 + 渲染 |
 | `verify_slice.py` | 用 ffprobe 校验 1080×1920 / 30fps / 10s / 300 帧 |

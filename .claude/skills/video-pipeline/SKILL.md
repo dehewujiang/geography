@@ -38,7 +38,7 @@ description: 短视频流水线入口卡（主题驱动：说一个主题→自�
 → 步5：后期包（post-production 交付物定义）
 ```
 
-**下一步工程任务（写在此防遗忘）**：`make_video_assets.py` 目前硬编码"蒙古大迂回"专用（母版文件名、17 断言、OPENING_LINE、kml 剪取规则）——要泛化为"主题无关引擎"：母版路径/断言数/剪取规格全部参数化，CLIPS 表成为纯主题层。
+**已完成（2026-12-04）**：`make_video_assets.py` 已泛化为"主题无关引擎"——母版/CLIPS表/输出目录全部从 `主题/<THEME>/` 下取（`THEME` 默认"中央帝国的军事密码"，可用环境变量 `GEO_THEME` 切换），`build_scene.py`/`scout.py`/`previz_board.py`/`fetch_aws_dem.py`/`verify_dem.py`/`工具箱/坐标核验.py` 同步改造；CLIPS 表拆到 `主题/<THEME>/clips.py`。对现有已验证基线重跑 `verify` 退出码0、13个片段PASS，确认改造未影响任何渲染结果。详见根目录 `多主题架构讨论稿.md`。
 
 ## 现有文件对应（别另起炉灶）
 

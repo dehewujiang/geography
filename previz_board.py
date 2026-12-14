@@ -17,8 +17,9 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
 import scout as S
 
-MASTER = os.path.join(BASE, "蒙古大迂回_三路路线.kml")
-OUTDIR = os.path.join(BASE, "分集", "11_终章")
+THEME_DIR = os.path.join(BASE, "主题", os.environ.get("GEO_THEME", "中央帝国的军事密码"))
+MASTER = os.path.join(THEME_DIR, "母版.kml")
+OUTDIR = os.path.join(THEME_DIR, "分集", "11_终章")
 DIAOYU = (106.36, 29.96)
 
 

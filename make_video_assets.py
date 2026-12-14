@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 r"""
-make_video_assets.py — 《蒙古大迂回》GES 视频素材生成器 v2（镜头朝向修正版）
-[INPUT]: 蒙古大迂回_三路路线.kml（只读，取"东路/中路/西路"三条路线坐标）；CLIPS 表（镜头参数：cam 逐点坐标 + alts/tilts 逐点数组 + hold 开场静止秒）
-[OUTPUT]: 视频制作\XX_*.esp 共 12 个相机动画工程文件（11 组 + 03_东路_高版对照，generate 重写）；XX_*.kml 共 12 个路线图层（generate-kml 从母版重剪，逐字节复刻既有成品）
-[POS]: 项目根目录工具脚本；v1（2026-09-28 初版）的修正版——v1 用了 GES 不认的私有数值编码（按自定义
+make_video_assets.py — 主题无关的 GES 视频素材生成器 v2（2026-12-04 泛化：主题层与引擎分离）
+[INPUT]: 主题/<THEME>/母版.kml（只读，取该主题路线坐标，THEME 默认"中央帝国的军事密码"，可用环境变量 GEO_THEME 切换）；
+         主题/<THEME>/clips.py 提供的 CLIPS 表（镜头参数：cam 逐点坐标 + alts/tilts 逐点数组 + hold 开场静止秒）
+[OUTPUT]: 主题/<THEME>/视频制作\XX_*.esp 共 N 个相机动画工程文件（generate 重写）；XX_*.kml 共 N 个路线图层（generate-kml 从母版重剪，逐字节复刻既有成品）
+[POS]: 项目根目录工具脚本；2026-12-04 从单主题硬编码泛化为主题层/引擎层分离（video-pipeline skill 既定待办）——此前
         min/max 归一化、缺 maxValueRange、水平转向为负值），导致导入 GES 后镜头方向错乱/反向。
         2026-09-29 并入 .kml 重剪（generate-kml；规则迁自首版临时工具，重剪结果与既有 11 份逐字节一致）。
 [PROTOCOL]: 数值编码规范（改动前必读）——
@@ -22,10 +23,10 @@ make_video_assets.py — 《蒙古大迂回》GES 视频素材生成器 v2（镜
           贴地跟拍用 25~35°（60~70° 会贴着大气层看，雾感重——v2.1 曾犯此错已纠正）。
         依据：GES 原生导出样例（modelVersion 16）、jayin92/GES-utils 实测管线（NeRF 训练逆向验证）、
         Google Maps 相机 bearing/tilt 官方定义。修改本文件后必须重跑 verify 并让用户重测 02。
-用法：
-    python make_video_assets.py generate      # 重新生成 11 个 .esp 到 视频制作/
-    python make_video_assets.py generate-kml [目录]  # 从母版重剪 11 个 .kml（含开场集结线特例；11_终章=母版整份）
-    python make_video_assets.py verify [目录]  # 校验解码正确性，默认校验 视频制作/
+用法（可选 GEO_THEME 环境变量切主题，默认"中央帝国的军事密码"）：
+    python make_video_assets.py generate      # 重新生成当前主题的 .esp 到 主题/<THEME>/视频制作/
+    python make_video_assets.py generate-kml [目录]  # 从该主题母版重剪 .kml（含开场集结线特例；11_终章=母版整份）
+    python make_video_assets.py verify [目录]  # 校验解码正确性，默认校验 主题/<THEME>/视频制作/
 """
 import json
 import math
@@ -35,8 +36,12 @@ import shutil
 import sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-OUT_DIR = os.path.join(BASE, "视频制作")
-MASTER = os.path.join(BASE, "蒙古大迂回_三路路线.kml")
+# 2026-12-04 泛化为主题无关引擎（video-pipeline skill 留下的待办，这次一并还掉）：
+# 母版/CLIPS表/输出目录全部从 主题/<THEME>/ 下取，换主题只需新增该文件夹，不改本脚本。
+THEME = os.environ.get("GEO_THEME", "中央帝国的军事密码")
+THEME_DIR = os.path.join(BASE, "主题", THEME)
+OUT_DIR = os.path.join(THEME_DIR, "视频制作")
+MASTER = os.path.join(THEME_DIR, "母版.kml")
 
 LON = (-180.0, 180.0)
 LAT = (-89.9999, 89.9999)
@@ -44,72 +49,22 @@ ALT = (-500.0, 65117481.0)
 PAN = (0.0, 360.0)
 TILT = (0.0, 180.0)
 
-# ---- 镜头设计表 ----
-# cam=[(经度,纬度)...] 按飞行顺序；alts/tilts 与 cam 逐点对应（节奏化高度/俯仰，单位米/度）；
-# hold=开场静止秒数（画面不动给观众读图）；地板线规则：高度 >= 沿线地形最高点+30km 余量
-# （地形采样 2026-10-12 open-meteo elevation API，752 点，全段地板 30~36 万米，均低于基准高度）
-# kml=.kml 剪取规格（None=母版整份）
-CLIPS = [
-    dict(base="01a_开场静止",
-         # 纯静止定场：北朝上、1.5 秒；与 01b 硬切，避免开场航向从北转到俯冲方向。
-         cam=[(105.00, 35.00), (105.00, 35.001)],
-         alts=[7000000, 7000000], tilts=[0, 0], hold=0, dur=45,
-         kml=["开场集结线", "临洮", "达拉沟"]),
-    dict(base="01b_开场俯冲",
-         # 俯冲段加 6° 小俯角保留地形立体感；末点停在分兵点前 30km、13°，分兵点居中。
-         cam=[(105.00, 35.00), (103.857, 35.376), (103.569, 34.265)],
-         alts=[7000000, 130000, 130000], tilts=[0, 6, 13], hold=0, dur=195,
-         kml=["开场集结线", "临洮", "达拉沟"]),
-    dict(base="02_三路全景", cam=[(103.50, 34.00), (102.00, 30.00), (100.16, 25.69)],
-         alts=[1500000, 900000, 400000], tilts=[8, 15, 25], dur=300,
-         kml=["东路", "中路", "西路", "分兵点", "中转"]),
-    dict(base="03_东路", cam="东路", dur=600,
-         alts=[128000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 104000],
-         tilts=[30, 30, 30, 30, 30, 30, 30, 30, 30],
-         kml=["东路", "分兵点", "中转"]),
-    dict(base="03_东路_高版", cam="东路", dur=600,
-         alts=[220000, 160000, 160000, 160000, 160000, 160000, 160000, 160000, 200000],
-         tilts=[30, 30, 30, 30, 30, 30, 30, 30, 30],
-         kml=["东路", "分兵点", "中转"]),  # 对照版(2026-10-12晕动试点)：唯一变量=高度翻倍，其余与03一致；胜出后删败者
-    dict(base="04_中路", cam="中路", dur=600,
-         alts=[128000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 104000],
-         tilts=[30] * 13,
-         kml=["中路", "分兵点", "中转"]),
-    dict(base="05_西路", cam="西路", dur=600,
-         alts=[128000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 104000],
-         tilts=[30] * 11,
-         kml=["西路", "分兵点", "中转"]),
-    dict(base="06_大理会师", cam=[(102.26, 27.88), (101.51, 27.42), (100.85, 27.28), (100.16, 25.69)],
-         alts=[140000, 100000, 100000, 160000], tilts=[30, 30, 30, 20], dur=270,
-         kml=["东路", "中路", "西路", "分兵点", "中转"]),  # 末点拉起看大理全景
-    dict(base="07_四川战场", cam=[(107.02, 33.07), (105.84, 32.43), (105.57, 32.28), (106.36, 29.96)],
-         alts=[180000, 120000, 120000, 204000], tilts=[30, 30, 30, 20], dur=480,
-         kml=["金牛道", "米仓道", "四川南线", "结局"]),  # 末点拉起看钓鱼城
-    dict(base="08_两湖北线", cam=[(117.39, 32.91), (117.22, 31.82), (114.30, 30.55)],
-         alts=[150000, 100000, 115000], tilts=[30, 30, 30], dur=300,
-         kml=["湖北北线", "武昌"]),
-    dict(base="09_两湖南线", cam=[(102.71, 25.04), (108.36, 22.81), (110.28, 25.27), (110.00, 27.57), (112.93, 28.22)],
-         alts=[168000, 120000, 120000, 120000, 156000], tilts=[30, 30, 30, 30, 25], dur=480,
-         kml=["湖南南线", "长沙"]),
-    dict(base="10_安南", cam=[(102.71, 25.04), (103.97, 22.51), (105.85, 21.02)],
-         alts=[150000, 100000, 120000], tilts=[30, 30, 25], dur=300,
-         kml=["安南线", "河内"]),
-    dict(base="11_终章", cam=[(107.80, 33.30), (106.90, 31.50), (106.36, 29.96)],
-         alts=[280000, 200000, 360000], tilts=[35, 35, 18], dur=330,
-         kml=None),  # 终点大幅拉起收全景
-]
+# ---- 镜头设计表（已泛化，2026-12-04）----
+# CLIPS/OPENING_LINE 不再是本文件的内容，是"主题"的内容：从 主题/<THEME>/clips.py 动态加载。
+# 引擎本身只认"有一份 CLIPS 表 + 一份母版KML"的协议，不认识任何具体地名/路线/镜头数值。
+def _load_theme_clips():
+    """加载 主题/<THEME>/clips.py 的 CLIPS 表 + OPENING_LINE；换主题只需新增该文件，不改本脚本"""
+    import importlib.util
+    clips_path = os.path.join(THEME_DIR, "clips.py")
+    if not os.path.exists(clips_path):
+        raise SystemExit(f"主题层镜头表不存在：{clips_path}（每个主题必须在 主题/<主题名>/clips.py 提供 CLIPS 表）")
+    spec = importlib.util.spec_from_file_location("theme_clips_" + THEME, clips_path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.CLIPS, mod.OPENING_LINE
 
 
-# 开场集结线：母版中没有这条线（临洮 -> 达拉沟），仅 01_开场 的 .kml 追加使用
-OPENING_LINE = """  <Placemark>
-    <name>集结·临洮至达拉沟</name>
-    <description>1253年8月，忽必烈在临洮集结后，翻越迭山、岷山前往达拉沟分兵点。</description>
-    <styleUrl>#southStyle</styleUrl>
-    <LineString><tessellate>1</tessellate><coordinates>
-      103.857,35.376,0
-      103.50,34.00,0
-    </coordinates></LineString>
-  </Placemark>"""
+CLIPS, OPENING_LINE = _load_theme_clips()
 
 
 def norm(value, rng):

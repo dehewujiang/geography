@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><style id="qw-theme">:root {
+  --color-bg: #faf9fc !important;
+  --color-text: #131920 !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: #0000001f !important;
+  --color-leftnav-bg: #fff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #fff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: #0000001f !important;
+  --color-border-light: #0000000f !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: #fff0 !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #fff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #f3f3f7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #fff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #fff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #fff !important;
+  --color-overlay: #00000080 !important;
+  --color-shadow: #00000014 !important;
+  --color-hover: #0000000d !important;
+  --color-tooltip-bg: #000000d9 !important;
+  --color-tooltip-text: #fff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: #4200db66 !important;
+  --color-voice-red-glow: #db000066 !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px #0000000d !important;
+  --shadow-md: 0 4px 12px #00000014 !important;
+  --shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #f3f3f7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #f3f3f7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338ca !important;
+  --qs-data-cat-02: #d97706 !important;
+  --qs-data-cat-03: #0891b2 !important;
+  --qs-data-cat-04: #8b5cf6 !important;
+  --qs-data-cat-05: #15803d !important;
+  --qs-data-cat-06: #0c4a6e !important;
+  --qs-data-cat-07: #d946ef !important;
+  --qs-data-cat-08: #65a30d !important;
+  --qs-data-cat-09: #1d4ed8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #c2410c !important;
+  --qs-data-cat-12: #115e59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #db9200 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+  --flow-size-overview-canvas-min-height: 480px !important;
+}</style>
+<title>Report</title>
+<style>
+:root {
+  --text: #1f2328;
+  --muted: #59636e;
+  --border: #d1d9e0;
+  --bg-subtle: #f6f8fa;
+  --link: #0969da;
+  --code-bg: #eff1f3;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--text);
+  line-height: 1.6;
+  max-width: 780px;
+  margin: 2em auto;
+  padding: 0 1em;
+  font-size: 11pt;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.25;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+h1 { font-size: 1.8em; border-bottom: 1px solid var(--border); padding-bottom: 0.3em; }
+h2 { font-size: 1.4em; border-bottom: 1px solid var(--border); padding-bottom: 0.2em; }
+h3 { font-size: 1.15em; }
+h4 { font-size: 1em; }
+p { margin: 0.75em 0; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+ul, ol { padding-left: 1.5em; margin: 0.75em 0; }
+li { margin: 0.25em 0; }
+img { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+figure { margin: 1.5em 0; text-align: center; }
+figcaption { color: var(--muted); font-size: 0.9em; margin-top: 0.5em; }
+blockquote {
+  border-left: 4px solid var(--border);
+  margin: 1em 0;
+  padding: 0.25em 1em;
+  color: var(--muted);
+}
+table {
+  border-collapse: collapse;
+  margin: 1em 0;
+  width: 100%;
+  font-size: 0.95em;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+th { background: var(--bg-subtle); font-weight: 600; }
+tr:nth-child(even) td { background: var(--bg-subtle); }
+code {
+  background: var(--code-bg);
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+  font-size: 0.9em;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+}
+pre {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1em;
+  overflow-x: auto;
+  font-size: 0.9em;
+}
+pre code { background: none; padding: 0; }
+hr { border: none; border-top: 1px solid var(--border); margin: 2em 0; }
+</style>
+</head>
+<body>
+
+<h1>AI操控Blender和DaVinci Resolve：可行，但难点不在"AI笨"，而在"软件的接口没打算给程序用"</h1>
+
+<p>先给结论：<strong>可行，社区已经验证了大量真实可用的方案</strong>（Blender/DaVinci各有数十个开源MCP项目，覆盖建模、调色、合成等几乎全部功能面）；但<strong>最大的难点不是AI生成代码的能力不够，而是这两款创意软件的脚本/API接口本身就不是为"被程序可靠调用"设计的</strong>——它们是给人类在GUI之外偶尔写个脚本用的，返回值不规范、缺乏事务性操作、缺乏结构化错误。这个结论直接支持你们项目当前采用的"确定性脚本驱动"（build_scene.py读取JSON配置、纯函数生成）路线，而不是"实时自然语言操控"路线。</p>
+
+<h2>一、Blender侧：MCP生态繁荣，但"能跑"和"够可靠"是两件事</h2>
+<p>几乎所有blender-mcp类项目用的都是同一种两段式架构：Blender内部跑一个addon插件，本地监听一个TCP端口（通常是9876）；AI客户端（Claude Desktop、Claude Code、Cursor等）通过stdio启动一个独立的MCP server进程，再通过socket把工具调用转发给Blender addon执行 [<a href="https://sumguy.com/blender-mcp-vs-headless-bpy/" target="_blank" rel="noopener noreferrer">1</a>]。最早也最广泛使用的社区实现是[<a href="https://github.com/ahujasid/mcp-for-blender" target="_blank" rel="noopener noreferrer">2</a>]，Blender官方自己也发布了同名的<code>blender_mcp</code>与社区版并行存在。</p>
+
+<p>这个生态的工具数量从数十到数百不等——有的项目追求"覆盖Blender全部功能面"（如覆盖17类、159个typed tools的[<a href="https://github.com/ceeyang/blender_mcp" target="_blank" rel="noopener noreferrer">3</a>]，甚至359个工具、51个模块的harveyxiacn版本），有的则反过来追求token经济性，把工具压到4个、固定上下文338个token[<a href="https://github.com/mohakmalviya/frugal-blender-mcp" target="_blank" rel="noopener noreferrer">4</a>]。这种两极分化本身就说明一件事：社区还没有找到一个"够用又不臃肿"的标准答案。</p>
+
+<h2>二、Blender侧的真实局限：几何质量、成本、并发、输出不确定性</h2>
+<p>最核心的痛点是<strong>几何/拓扑质量</strong>：官方<code>mcp-for-blender</code>项目内置了专门的拓扑清理指南，开篇就承认"生成或扫描得到的模型是致密、三角化、且常常非manifold的" [<a href="https://github.com/ahujasid/mcp-for-blender/blob/main/src/blender_mcp/guides/retopology.md" target="_blank" rel="noopener noreferrer">5</a>]。渲染截图看起来没问题，但一旦进入需要干净拓扑的绑定/动画阶段就会出问题；MindStudio的评测文章把这一点说得更直白：Claude不会按边环、极点管理、细分友好拓扑去思考几何，"创建一个带权重绘制、骨骼约束和反向动力学的正确绑定角色，用现有MCP能力是不现实的" [<a href="https://www.mindstudio.ai/blog/claude-blender-mcp-real-world-performance" target="_blank" rel="noopener noreferrer">6</a>]。</p>
+
+<p><strong>Token成本</strong>有具体的实测数据：一篇2026年10月的实测博客用Claude Code + 官方MCP跑了72次任务，描述一个赛车场景（含赛道、动画、追车镜头）平均花费0.47美元，常规任务多在0.16–0.23美元区间；但当要求打印580个对象的全部属性时，返回12万多字符触发拒绝重试，最终花费0.87美元——是普通任务的四倍以上 [<a href="https://dev.to/jaehyun_cho_0dff271e0d2e5/how-many-tokens-does-blender-mcp-really-use-72-claude-code-runs-and-a-racing-scene-for-047-5hl3" target="_blank" rel="noopener noreferrer">7</a>]。作者的结论是成本主要由"步骤数"决定，而非场景数据本身。</p>
+
+<p><strong>并发会话稳定性</strong>是另一个在生产场景下会直接暴露的问题。官方仓库的一个PR（#384）详细记录了18个并发会话连同一个Blender实例时的真实故障：死socket不被检测、Windows下端口共享导致连接随机落到任意实例、16个并发会话下UI冻结24秒、任意Blender端错误都会直接断开连接并被笼统报告为"Communication error" [<a href="https://github.com/ahujasid/mcp-for-blender/pull/384" target="_blank" rel="noopener noreferrer">8</a>]。</p>
+
+<p>但最贴合你们项目架构选择的发现是<strong>输出不确定性</strong>这一条。独立项目<code>PoBruno/mcp-blender-agent</code>的README直接点名了行业痛点："Blender MCP演示里没人讨论的点：问题不在AI。大多数MCP只是把Python脚本甩给Blender执行，每次运行生成不同的代码，没有分组撤销（grouped undo），没有输出schema。失败时你根本不知道是模型的问题、脚本的问题，还是场景状态的问题" [<a href="https://github.com/PoBruno/mcp-blender-agent" target="_blank" rel="noopener noreferrer">9</a>]。</p>
+
+<h2>三、社区实证：无头脚本 vs 交互式MCP，一次真实项目里的切换</h2>
+<p>一篇名为《Blender MCP vs Headless bpy Scripts》的技术博客记录了作者在同一个真实项目（一个浏览器海盗游戏Wavesworn的3D资产管线）里先用交互式MCP、后切换到无头脚本的完整过程，给出了明确的决策标准，这是本次调研中最具操作性的一篇发现。</p>
+
+<p>作者第一艘船的建模用了一次20分钟的实时MCP会话，但后续17个GLB文件、183个根对象，全部来自"从未碰过我打开的Blender窗口"的纯Python脚本 [<a href="https://sumguy.com/blender-mcp-vs-headless-bpy/" target="_blank" rel="noopener noreferrer">1</a>]。切换的直接原因是实时MCP会话的四个结构性限制：无法并行（两个agent共享同一个场景，一个的"重置场景"操作就是另一个的灾难）；无法重跑（结果活在会话里，没有可追溯的历史）；无验证门（模型炸了三角面预算也不会报错，必须靠人看）；而且操作的是用户自己正打开的窗口，有覆盖未保存编辑的风险 [<a href="https://sumguy.com/blender-mcp-vs-headless-bpy/" target="_blank" rel="noopener noreferrer">1</a>]。</p>
+
+<p>批处理脚本模式反过来把"确定性"做成了内置机制：用<code>--python-exit-code 1</code>让异常以非零状态码退出（CI友好）、每次从空场景重建保证可重跑、三角面预算用"ratchet"式校验（只能通过显式override放宽，否则直接构建失败）[<a href="https://sumguy.com/blender-mcp-vs-headless-bpy/" target="_blank" rel="noopener noreferrer">1</a>]。脚本化之后并行也变得"免费"：8个子代理各自跑独立的Blender无头进程处理不同类别的资产，互不共享端口或场景，"我不会在实时MCP上尝试这个，那样会是一个场景和N个各有主张的agent" [<a href="https://sumguy.com/blender-mcp-vs-headless-bpy/" target="_blank" rel="noopener noreferrer">1</a>]。该文章明确给出决策表：单个新模型、想看"让船头更尖"这类即时反馈——用实时MCP；5个以上的批量模型、2个以上并发agent、需要明天复现同样结果、需要强制三角面预算或命名规则——都应该用无头脚本 [<a href="https://sumguy.com/blender-mcp-vs-headless-bpy/" target="_blank" rel="noopener noreferrer">1</a>]，并直接警告"实时MCP连接留给生产工作是不安全的" [<a href="https://sumguy.com/blender-mcp-vs-headless-bpy/" target="_blank" rel="noopener noreferrer">1</a>]。</p>
+
+<p>另一个独立项目<code>danielsobrado/Codex-and-Blender</code>把这一原则写进了项目宣言："Git版本控制的配置和Blender Python是事实来源。MCP是一个交互式检查层，不是权威场景状态" [<a href="https://github.com/danielsobrado/Codex-and-Blender" target="_blank" rel="noopener noreferrer">10</a>]，并内置了"两次独立构建比对结构化清单"的可复现性校验脚本。针对你们"数据可视化/地理可视化"这类场景，CAD精度导向的<code>design-os-3d-blender</code>项目给出了最直接的对照表：确定性bpy脚本相对于扩散式生成在几何质量、尺寸精度、可复现性三项上全面占优，原文直接写"不可重复的随机种子"对比"Git可追踪的Python生成器脚本+声明式JSON零件规格" [<a href="https://github.com/HPhLong/design-os-3d-blender" target="_blank" rel="noopener noreferrer">11</a>]。</p>
+
+<h2>四、DaVinci Resolve侧：官方Scripting API统一，但社区覆盖策略分裂成两条路线</h2>
+<p>DaVinci Resolve自带官方Scripting API（支持Python和Lua），默认可以从Fusion页面的Console窗口或命令行调用，该权限可在Preferences中调整为"仅Console"或"允许局域网调用" [<a href="https://gist.github.com/X-Raym/2f2bf453fc481b9cca624d7ca0e19de8/c0bd6bcdc504f169980718052c768f7364e1bd20" target="_blank" rel="noopener noreferrer">12</a>]。基于这套统一的官方API，社区MCP项目却分裂成两条路线：一条追求"完整覆盖"，依赖Studio版独有的"外部脚本"权限，工具数从88到440+不等（440+工具版本甚至覆盖Fusion合成95个工具、调色16个工具 [<a href="https://github.com/lordhoell/davinci-resolve-mcp" target="_blank" rel="noopener noreferrer">13</a>]）；另一条专注Free版兼容，靠Resolve内置、人人可用的Workspace&gt;Scripts菜单作桥接入口，只能提供44（或162个里的155个）工具的读写桥，但代价是牺牲部分覆盖面，换取免费可用 [<a href="https://github.com/hiteshK03/davinci-resolve-mcp" target="_blank" rel="noopener noreferrer">14</a>]。</p>
+
+<p>这一分裂的根源很明确：从v19.1起，Blackmagic把"外部脚本"（允许脚本从Resolve进程之外发起连接）限制为Studio专属，社区文档直接指出"几乎所有其他DaVinci Resolve MCP server都需要295美元的Studio版本，因为它们用的是被锁在付费墙后面的'外部脚本'功能" [<a href="https://github.com/hiteshK03/davinci-resolve-mcp" target="_blank" rel="noopener noreferrer">14</a>]；而2026年9月发布的Resolve 21.1更进一步，把Python脚本功能彻底从免费版移除，官方给出的理由是"该API被用作把Studio功能带入免费版的变通方法" [<a href="https://note.com/tsbase/n/n357942658e6e?hl=en" target="_blank" rel="noopener noreferrer">15</a>]。</p>
+
+<h2>五、DaVinci Resolve侧的"脆弱API"：silent None 与 Fusion/调色自动化的硬限制</h2>
+<p>比版本门槛更本质的问题是Scripting API本身的设计。社区项目<code>mhadifilms/dvr</code>的核心卖点就是"把Resolve脆弱的脚本API转换成干净、幂等（idempotent）的操作" [<a href="https://github.com/mhadifilms/dvr" target="_blank" rel="noopener noreferrer">16</a>]，其README列出的原生API缺陷清单相当具体：<code>AddRenderJob()</code>无论成功失败都返回<code>None</code>，调用者无法区分 [<a href="https://github.com/mhadifilms/dvr" target="_blank" rel="noopener noreferrer">16</a>]；没有批量操作符，一切都要手写循环；链式<code>.Get*()</code>调用一旦某环节出错就会在空值上继续"遍历"，造成难以调试的级联错误 [<a href="https://github.com/mhadifilms/dvr" target="_blank" rel="noopener noreferrer">16</a>]。另一个独立技术博客用同样的方式总结："API存在文档描述和实际行为相互矛盾的区域——调用不报错，但结果和预期不一致，排查这类问题所花的时间往往超过功能本身的开发时间" [<a href="https://note.com/tsbase/n/n357942658e6e?hl=en" target="_blank" rel="noopener noreferrer">15</a>]。</p>
+
+<p>Fusion节点合成和调色的自动化现状是"半自动+人工复核"，而非全自动。官方API层面甚至不提供创建串行/并行/层叠节点的方法（NodeGraph对象没有<code>AddNode</code>），只能靠模拟键盘快捷键操作UI实现 [<a href="https://github.com/barckley75/resolve-claude-mcp/issues/3" target="_blank" rel="noopener noreferrer">17</a>]；也不支持设置Fusion节点内部参数（如Text+节点的文字内容），验证过的变通方法是导出合成、手工编辑<code>.comp</code>文件里的<code>StyledText</code>字段再重新导入 [<a href="https://github.com/EddieRivers/davinci-resolve-mcp-free" target="_blank" rel="noopener noreferrer">18</a>]；也完全不支持关键帧动画，只能在Fusion/Edit界面手动完成 [<a href="https://github.com/EddieRivers/davinci-resolve-mcp-free" target="_blank" rel="noopener noreferrer">18</a>]。AI生成Fusion节点代码的项目也诚实提醒"LLM生成的代码可能含有错误，运行前必须手动检查代码" [<a href="https://github.com/neezr/AI-Fusion-Node-Builder-for-DaVinci-Resolve" target="_blank" rel="noopener noreferrer">19</a>]；而纯UI自动化调色方案（如基于截图识别和模拟点击的<code>davinci-grader</code>）暴露了更脆弱的一面——它只在一款特定显示器分辨率上测试过，"很多坐标是硬编码的，目前没有可靠的方式动态解析点击目标" [<a href="https://github.com/Priminus/davinci-grader" target="_blank" rel="noopener noreferrer">20</a>]。</p>
+
+<h2>六、跨工具的结构性共性：接口为人设计，自然语言驱动天生不确定，AI不能替代视觉判断</h2>
+<p>把Blender和DaVinci两边的证据放在一起看，三组独立来源指向了同一个根因。<code>blender-ai-mcp</code>的架构文档直言Blender的1200多个operator"本就是为人类通过菜单/快捷键触发设计的，直接暴露给AI会导致上下文混乱和误判" [<a href="https://github.com/PatrykIti/blender-ai-mcp/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">21</a>]；DaVinci一侧的<code>None</code>静默失败、字符串魔法值、链式调用级联错误，本质上是同一类问题的另一种表现形式——这些脚本接口设计之初服务的是"人类在GUI之外偶尔写个脚本"的场景，对人类的容错性高（人会去看UI反馈），但对程序化调用极不友好。</p>
+
+<p>自然语言驱动的实时操控天生带有不确定性，这一点在跨领域的量化研究中也有体现。加州大学圣芭芭拉分校等机构发表的<em>Scene Co-pilot</em>论文明确承认LLM幻觉不可避免，其消融实验显示：不借助RAG和few-shot示例时，自然语言到Infinigen可执行命令的生成成功率是0%；加入few-shot提升到2.0%；加入RAG数据库提升到20.0%；两者都用才达到43.2% [<a href="https://arxiv.org/html/2411.18644" target="_blank" rel="noopener noreferrer">22</a>]。跨到完全不同的实时演出控制领域，专门研究"能否让LLM直接发送OSC控制指令"的论文<em>LLM4OSC</em>给出了几乎相同的警告："大语言模型可以生成看似合理的OSC指令，但它们会虚构地址、搞错类型标签、在改写措辞下失败——这在演出级关键场景中是不可接受的" [<a href="https://arxiv.org/html/2607.26024" target="_blank" rel="noopener noreferrer">23</a>]，其解决方案是"概率性组件只负责提议（propose），确定性第三层负责决策和发送，意图JSON和线路字节之间不存在任何机器学习环节" [<a href="https://arxiv.org/html/2607.26024" target="_blank" rel="noopener noreferrer">23</a>]，且未符号化处理的原始LLM方案在基准测试中字面匹配准确率只有62.5%，还存在非零的"错误发送率" [<a href="https://arxiv.org/html/2607.26024" target="_blank" rel="noopener noreferrer">23</a>]。</p>
+
+<p>第三层共性是"AI能驱动调用层，但不能替代判断层"。即便是允许用户直接点选场景物体来降低自然语言歧义的Scene Co-pilot，也依然保留了人工GUI交互环节 [<a href="https://arxiv.org/html/2411.18644" target="_blank" rel="noopener noreferrer">22</a>]；另一篇专门讨论评估方法论的论文指出"评估LLM生成3D模型的几何与结构保真度的稳健方法仍然欠发展"，并提出用体积精度、表面对齐度等量化指标取代"仅依赖视觉检查和人类直觉的传统定性方法" [<a href="https://arxiv.org/abs/2509.07010" target="_blank" rel="noopener noreferrer">24</a>]——这篇论文的存在本身就说明，"这个形状对不对、像不像预期"这件事目前仍主要依赖人眼，难以被规模化自动化。</p>
+
+<h2>七、结构化对比：两种架构路线在各维度上的取舍</h2>
+<table>
+<tbody><tr><th>维度</th><th>实时交互式MCP代理</th><th>确定性参数化脚本（你们项目的build_scene.py模式）</th></tr>
+<tr><td>可复现性</td><td>低——同一提示每次生成不同代码，结果活在会话里[<a href="https://github.com/PoBruno/mcp-blender-agent" target="_blank" rel="noopener noreferrer">9</a>]</td><td>高——同一份JSON配置永远产出同一场景，Git可追踪[<a href="https://github.com/HPhLong/design-os-3d-blender" target="_blank" rel="noopener noreferrer">11</a>]</td></tr>
+<tr><td>并行能力</td><td>无——共享同一场景/端口，多agent互相冲突[<a href="https://sumguy.com/blender-mcp-vs-headless-bpy/" target="_blank" rel="noopener noreferrer">1</a>]</td><td>免费获得——每个脚本独立进程、独立场景，互不干扰[<a href="https://sumguy.com/blender-mcp-vs-headless-bpy/" target="_blank" rel="noopener noreferrer">1</a>]</td></tr>
+<tr><td>故障定位</td><td>困难——失败时无法区分模型/脚本/场景状态问题[<a href="https://github.com/PoBruno/mcp-blender-agent" target="_blank" rel="noopener noreferrer">9</a>]</td><td>可控——脚本可单元测试，退出码可CI校验[<a href="https://sumguy.com/blender-mcp-vs-headless-bpy/" target="_blank" rel="noopener noreferrer">1</a>]</td></tr>
+<tr><td>适用场景</td><td>单次探索性建模、需要实时视觉反馈的即兴调整</td><td>批量生产、需要精确坐标控制、CAD级精度、数据/地理可视化[<a href="https://github.com/HPhLong/design-os-3d-blender" target="_blank" rel="noopener noreferrer">11</a>]</td></tr>
+<tr><td>解决的问题层面</td><td>——</td><td>执行可靠性与可复现性，<strong>不解决</strong>创作意图/美学判断层面的问题</td></tr>
+</tbody></table>
+
+<h2>八、映射回你们的项目：架构选择已经踩在社区验证过的正确方向上</h2>
+<p>对照以上证据，<code>build_scene.py</code>当前"AI生成/修改Python脚本、脚本读取JSON配置、以纯函数方式确定性生成Blender场景、无交互式会话"的模式，与社区中多个专门为解决"AI控制创意软件不可靠"问题而诞生的独立项目（<code>design-os-3d-blender</code>、<code>danielsobrado/Codex-and-Blender</code>、<code>renezander030/blender-cli</code>）在架构思路上高度一致，甚至更彻底——完全脱离了实时MCP工具层仍需承担的运行时状态管理和undo/redo复杂度。这不是一种过度保守的选择，而是与社区中几个专门解决同一问题的2025–2026年新项目同构的设计。</p>
+
+<p>但要清楚这个架构解决的是什么、没解决什么：它解决的是"执行可靠性和可复现性"，即保证同一份配置每次都能稳定产出同一个场景；它<strong>不会自动解决</strong>"创作意图/美学判断"这层问题——如果场景生成任务里包含大量依赖"看起来对不对"的决策（镜头机位、构图、材质美感等），仍然需要在流程中显式加入人工检查环节，正如你们现有的问题单闭环机制（video-review skill）所做的那样，而不能指望确定性脚本本身替代这一层判断。DaVinci侧的调色/Fusion合成自动化现状也印证了同一结论：社区普遍把AI定位为"生成初稿代码/统一镜头基础参数"，把精细的美学判断留给人工在Resolve界面内复核与调整。
+
+
+</p><h2>参考来源</h2>
+<ul>
+  <li>[1] <a href="https://sumguy.com/blender-mcp-vs-headless-bpy/" target="_blank" rel="noopener noreferrer">https://sumguy.com/blender-mcp-vs-headless-bpy/</a></li>
+  <li>[2] <a href="https://github.com/ahujasid/mcp-for-blender" target="_blank" rel="noopener noreferrer">https://github.com/ahujasid/mcp-for-blender</a></li>
+  <li>[3] <a href="https://github.com/ceeyang/blender_mcp" target="_blank" rel="noopener noreferrer">https://github.com/ceeyang/blender_mcp</a></li>
+  <li>[4] <a href="https://github.com/mohakmalviya/frugal-blender-mcp" target="_blank" rel="noopener noreferrer">https://github.com/mohakmalviya/frugal-blender-mcp</a></li>
+  <li>[5] <a href="https://github.com/ahujasid/mcp-for-blender/blob/main/src/blender_mcp/guides/retopology.md" target="_blank" rel="noopener noreferrer">https://github.com/ahujasid/mcp-for-blender/blob/main/src/blender_mcp/guides/retopology.md</a></li>
+  <li>[6] <a href="https://www.mindstudio.ai/blog/claude-blender-mcp-real-world-performance" target="_blank" rel="noopener noreferrer">https://www.mindstudio.ai/blog/claude-blender-mcp-real-world-performance</a></li>
+  <li>[7] <a href="https://dev.to/jaehyun_cho_0dff271e0d2e5/how-many-tokens-does-blender-mcp-really-use-72-claude-code-runs-and-a-racing-scene-for-047-5hl3" target="_blank" rel="noopener noreferrer">https://dev.to/jaehyun_cho_0dff271e0d2e5/how-many-tokens-does-blender-mcp-really-use-72-claude-code-runs-and-a-racing-scene-for-047-5hl3</a></li>
+  <li>[8] <a href="https://github.com/ahujasid/mcp-for-blender/pull/384" target="_blank" rel="noopener noreferrer">https://github.com/ahujasid/mcp-for-blender/pull/384</a></li>
+  <li>[9] <a href="https://github.com/PoBruno/mcp-blender-agent" target="_blank" rel="noopener noreferrer">https://github.com/PoBruno/mcp-blender-agent</a></li>
+  <li>[10] <a href="https://github.com/danielsobrado/Codex-and-Blender" target="_blank" rel="noopener noreferrer">https://github.com/danielsobrado/Codex-and-Blender</a></li>
+  <li>[11] <a href="https://github.com/HPhLong/design-os-3d-blender" target="_blank" rel="noopener noreferrer">https://github.com/HPhLong/design-os-3d-blender</a></li>
+  <li>[12] <a href="https://gist.github.com/X-Raym/2f2bf453fc481b9cca624d7ca0e19de8/c0bd6bcdc504f169980718052c768f7364e1bd20" target="_blank" rel="noopener noreferrer">https://gist.github.com/X-Raym/2f2bf453fc481b9cca624d7ca0e19de8/c0bd6bcdc504f169980718052c768f7364e1bd20</a></li>
+  <li>[13] <a href="https://github.com/lordhoell/davinci-resolve-mcp" target="_blank" rel="noopener noreferrer">https://github.com/lordhoell/davinci-resolve-mcp</a></li>
+  <li>[14] <a href="https://github.com/hiteshK03/davinci-resolve-mcp" target="_blank" rel="noopener noreferrer">https://github.com/hiteshK03/davinci-resolve-mcp</a></li>
+  <li>[15] <a href="https://note.com/tsbase/n/n357942658e6e?hl=en" target="_blank" rel="noopener noreferrer">https://note.com/tsbase/n/n357942658e6e?hl=en</a></li>
+  <li>[16] <a href="https://github.com/mhadifilms/dvr" target="_blank" rel="noopener noreferrer">https://github.com/mhadifilms/dvr</a></li>
+  <li>[17] <a href="https://github.com/barckley75/resolve-claude-mcp/issues/3" target="_blank" rel="noopener noreferrer">https://github.com/barckley75/resolve-claude-mcp/issues/3</a></li>
+  <li>[18] <a href="https://github.com/EddieRivers/davinci-resolve-mcp-free" target="_blank" rel="noopener noreferrer">https://github.com/EddieRivers/davinci-resolve-mcp-free</a></li>
+  <li>[19] <a href="https://github.com/neezr/AI-Fusion-Node-Builder-for-DaVinci-Resolve" target="_blank" rel="noopener noreferrer">https://github.com/neezr/AI-Fusion-Node-Builder-for-DaVinci-Resolve</a></li>
+  <li>[20] <a href="https://github.com/Priminus/davinci-grader" target="_blank" rel="noopener noreferrer">https://github.com/Priminus/davinci-grader</a></li>
+  <li>[21] <a href="https://github.com/PatrykIti/blender-ai-mcp/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">https://github.com/PatrykIti/blender-ai-mcp/blob/main/ARCHITECTURE.md</a></li>
+  <li>[22] <a href="https://arxiv.org/html/2411.18644" target="_blank" rel="noopener noreferrer">https://arxiv.org/html/2411.18644</a></li>
+  <li>[23] <a href="https://arxiv.org/html/2607.26024" target="_blank" rel="noopener noreferrer">https://arxiv.org/html/2607.26024</a></li>
+  <li>[24] <a href="https://arxiv.org/abs/2509.07010" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2509.07010</a></li>
+</ul>
+
+
+
+</body></html>

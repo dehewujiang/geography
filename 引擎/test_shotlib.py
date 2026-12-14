@@ -42,7 +42,8 @@ class ShotlibConsistency(unittest.TestCase):
         self.assertEqual(shotlib.clip_tilts(CLIP, 3), mva.clip_tilts(CLIP, 3))
 
     def test_parse_master(self):
-        ours = shotlib.parse_master(os.path.join(BASE, "蒙古大迂回_三路路线.kml"))
+        theme_dir = os.path.join(BASE, "主题", os.environ.get("GEO_THEME", "中央帝国的军事密码"))
+        ours = shotlib.parse_master(os.path.join(theme_dir, "母版.kml"))
         theirs = mva.parse_master()
         self.assertEqual(set(ours), set(theirs))
         self.assertEqual(len(ours), 17)

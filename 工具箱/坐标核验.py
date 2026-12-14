@@ -9,7 +9,8 @@ import os, re, math, zipfile
 import xml.etree.ElementTree as ET
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KML_PATH = os.path.join(BASE, "蒙古大迂回_三路路线.kml")
+THEME_DIR = os.path.join(BASE, "主题", os.environ.get("GEO_THEME", "中央帝国的军事密码"))
+KML_PATH = os.path.join(THEME_DIR, "母版.kml")
 NS = {"k": "http://www.opengis.net/kml/2.2"}
 
 # 节点名→查询名（母版描述里的叫法有修饰，这里映射到 GeoNames 能查的名字）

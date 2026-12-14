@@ -22,7 +22,8 @@ import urllib.error
 import urllib.request
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-MASTER = os.path.join(BASE, "蒙古大迂回_三路路线.kml")
+THEME_DIR = os.path.join(BASE, "主题", os.environ.get("GEO_THEME", "中央帝国的军事密码"))
+MASTER = os.path.join(THEME_DIR, "母版.kml")
 DEFAULT_GRAIN_ROOT = r"D:\数字资产\粮库_军事密码"
 DEFAULT_DATASET_DIR = "DEM_Copernicus_GLO30"
 DEFAULT_THEME = "蒙古大迂回"

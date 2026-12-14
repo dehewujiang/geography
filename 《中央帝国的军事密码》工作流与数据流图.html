@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8"><style id="qw-theme">:root {
+  --color-bg: #faf9fc !important;
+  --color-text: #131920 !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: #0000001f !important;
+  --color-leftnav-bg: #fff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #fff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: #0000001f !important;
+  --color-border-light: #0000000f !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: #fff0 !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #fff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #f3f3f7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #fff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #fff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #fff !important;
+  --color-overlay: #00000080 !important;
+  --color-shadow: #00000014 !important;
+  --color-hover: #0000000d !important;
+  --color-tooltip-bg: #000000d9 !important;
+  --color-tooltip-text: #fff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: #4200db66 !important;
+  --color-voice-red-glow: #db000066 !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px #0000000d !important;
+  --shadow-md: 0 4px 12px #00000014 !important;
+  --shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #f3f3f7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #f3f3f7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338ca !important;
+  --qs-data-cat-02: #d97706 !important;
+  --qs-data-cat-03: #0891b2 !important;
+  --qs-data-cat-04: #8b5cf6 !important;
+  --qs-data-cat-05: #15803d !important;
+  --qs-data-cat-06: #0c4a6e !important;
+  --qs-data-cat-07: #d946ef !important;
+  --qs-data-cat-08: #65a30d !important;
+  --qs-data-cat-09: #1d4ed8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #c2410c !important;
+  --qs-data-cat-12: #115e59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #db9200 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+  --flow-size-overview-canvas-min-height: 480px !important;
+}</style>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.563.0/dist/umd/lucide.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    background: var(--color-bg);
+    font-family: var(--font-sans);
+    color: var(--color-text);
+    margin: 0;
+    padding: 24px 28px 32px;
+  }
+  h1 {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0 0 6px;
+    color: var(--color-text);
+  }
+  .takeaway {
+    font-size: 13.5px;
+    color: var(--color-text-secondary);
+    margin: 0 0 16px;
+    line-height: 1.55;
+    max-width: 980px;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 11.5px;
+    color: var(--color-text-secondary);
+    margin-bottom: 18px;
+    padding: 10px 14px;
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-swatch { width: 22px; height: 0; border-top: 2.5px solid; display: inline-block; }
+  .legend-swatch.dash { border-top-style: dashed; }
+  .legend-box { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 2px solid; background: transparent; }
+
+  .scroll-wrap {
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .canvas {
+    position: relative;
+    width: 1200px;
+    height: 1226px;
+  }
+
+  .node {
+    position: absolute;
+    border-radius: 10px;
+    padding: 9px 13px;
+    background: var(--color-bg-secondary);
+    border: 1.5px solid var(--color-border);
+  }
+  .node h3 {
+    margin: 0 0 3px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .node h3 svg { width: 14px; height: 14px; flex: none; color: var(--color-text-muted); }
+  .node p {
+    margin: 0;
+    font-size: 11.3px;
+    line-height: 1.42;
+    color: var(--color-text-secondary);
+  }
+
+  .node--main { border-color: var(--color-primary); border-width: 2px; }
+  .node--main h3 { color: var(--color-primary); }
+  .node--main h3 svg { color: var(--color-primary); }
+
+  .node--gate { border-color: var(--color-warning); border-width: 2px; background: var(--color-warning-bg); }
+  .node--gate h3 { color: var(--color-warning-dark); }
+  .node--gate h3 svg { color: var(--color-warning-dark); }
+  .node--gate p.warn { color: var(--color-warning-text); font-weight: 500; margin-top: 4px; }
+
+  .node--grey { }
+
+  .divider {
+    position: absolute;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+
+  .foundation-wrap {
+    position: absolute;
+    display: flex;
+    gap: 14px;
+    align-items: stretch;
+  }
+  .chip {
+    flex: 1;
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border-light);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+  }
+  .chip b { color: var(--color-text); font-size: 11.5px; display: block; margin-bottom: 2px; }
+
+  svg.edges { position: absolute; top: 0; left: 0; overflow: visible; }
+  .edge-main { stroke: var(--color-primary); stroke-width: 2; fill: none; }
+  .edge-grey { stroke: var(--color-border-strong); stroke-width: 1.6; fill: none; }
+  .edge-dash { stroke: var(--color-text-muted); stroke-width: 1.6; fill: none; stroke-dasharray: 6 5; }
+  .arrow-main { fill: var(--color-primary); }
+  .arrow-grey { fill: var(--color-border-strong); }
+  .arrow-dash { fill: var(--color-text-muted); }
+
+  .elabel {
+    position: absolute;
+    background: var(--color-bg);
+    padding: 1px 7px;
+    font-size: 10.8px;
+    border-radius: 4px;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+  }
+  .elabel-main { color: var(--color-primary); font-weight: 600; }
+  .elabel-dash { color: var(--color-text-muted); font-style: italic; }
+
+  .footnote {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--color-text-muted);
+    max-width: 1100px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<h1>《中央帝国的军事密码》视频工程 · 工作流与数据流图</h1>
+<p class="takeaway">
+AI 会话端到端驱动五步流水线（事实锁死 → 叙事定稿 → 设计环 → 呈现生成 → 亲眼验收 → 出厂），人类只守两道硬关卡：
+在 <b style="color:var(--color-text)">②.5 设计环</b> 锁版签名放行渲染，在 <b style="color:var(--color-text)">④ 亲眼验收</b> 决定成片是否过关；其余环节（写脚本、渲染、校验、管记忆）全部由 AI 代为操作。
+</p>
+
+<div class="legend">
+  <div class="legend-item"><span class="legend-swatch" style="border-color:var(--color-primary)"></span>核心生产主线（①→②→②.5→主渲染→④→⑤→发布）</div>
+  <div class="legend-item"><span class="legend-swatch" style="border-color:var(--color-border-strong)"></span>原料供给 / 配产线（GES 旧线，作备用横屏空镜）</div>
+  <div class="legend-item"><span class="legend-swatch dash" style="border-color:var(--color-text-muted)"></span>验收不过 → 打回重做</div>
+  <div class="legend-item"><span class="legend-box" style="border-color:var(--color-warning)"></span>人工签字闸门（唯一强制人工关卡）</div>
+</div>
+
+<div class="scroll-wrap">
+<div class="canvas">
+
+  <!-- Actors -->
+  <div class="node node--grey" style="left:40px; top:20px; width:480px; height:66px;">
+    <h3><i data-lucide="user"></i>用户（导演 · 唯一验收人）</h3>
+    <p>拍板 · 念文案 · 下粮 · 装工具 · 亲手验收 · 发布</p>
+  </div>
+  <div class="node node--grey" style="left:680px; top:20px; width:480px; height:66px;">
+    <h3><i data-lucide="bot"></i>AI 会话（Claude Code / OpenCode）</h3>
+    <p>写脚本 · 跑渲染 · 校验 · 管记忆 · 汇报 — 贯穿①~⑤全流程驱动</p>
+  </div>
+
+  <!-- Raw materials -->
+  <div class="node node--grey" style="left:60px; top:120px; width:340px; height:76px;">
+    <h3><i data-lucide="book-open"></i>原料 · 书稿 + 史料</h3>
+    <p>存于 素材/，事实的来源</p>
+  </div>
+  <div class="node node--grey" style="left:430px; top:120px; width:340px; height:76px;">
+    <h3><i data-lucide="database"></i>原料 · 粮库（数字资产）</h3>
+    <p>DEM · 卫星图 · 矢量 · 天气 → 画面原料</p>
+  </div>
+  <div class="node node--grey" style="left:800px; top:120px; width:340px; height:76px;">
+    <h3><i data-lucide="map-pin"></i>原料 · 母版 KML（17 地标）</h3>
+    <p>全项目唯一坐标来源，改路线只改这里</p>
+  </div>
+
+  <!-- Step 1 -->
+  <div class="node node--main" style="left:340px; top:250px; width:520px; height:64px;">
+    <h3><i data-lucide="lock"></i>① 事实锁死</h3>
+    <p>书稿 + 史料 + 母版KML → 事实卡.md（F-##，双源核验）</p>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="node node--main" style="left:340px; top:350px; width:520px; height:64px;">
+    <h3><i data-lucide="file-text"></i>② 叙事定稿</h3>
+    <p>事实卡 → 文案.md + 分镜.md</p>
+  </div>
+
+  <!-- Gate -->
+  <div class="node node--gate" style="left:300px; top:450px; width:600px; height:96px;">
+    <h3><i data-lucide="shield-check"></i>②.5 设计环【人工闸门】</h3>
+    <p>文案 + 分镜 + 粮库清单 + 模板风格 → 配方表（三证栏）+ 预演板</p>
+    <p class="warn">⚠ 机器只能走到卡口 — 真正放行必须由用户在配方表上锁版签名</p>
+  </div>
+
+  <div class="divider" style="left:300px; top:566px; width:600px;">③ 呈现生成 — 两条渲染线并存</div>
+
+  <!-- Render branches -->
+  <div class="node node--main" style="left:90px; top:620px; width:460px; height:132px;">
+    <h3><i data-lucide="film"></i>③ 主产线 · 自建引擎（Blender）</h3>
+    <p>配方表 + 粮库数据 → AI 写脚本建场景 → 逐帧渲染</p>
+    <p style="margin-top:4px;">→ 序列帧 PNG（竖屏 1080×1920）</p>
+  </div>
+  <div class="node node--grey" style="left:610px; top:620px; width:500px; height:132px;">
+    <h3><i data-lucide="globe"></i>③ 配产线 · Google Earth Studio（旧，保留）</h3>
+    <p>母版KML → make_video_assets.py → .esp + .kml（视频制作/）</p>
+    <p style="margin-top:4px;">→ GES 云渲染 → 横屏空镜（进④作配菜 / 备用）</p>
+  </div>
+
+  <!-- Step 4 -->
+  <div class="node node--main" style="left:340px; top:800px; width:520px; height:70px;">
+    <h3><i data-lucide="eye"></i>④ 亲眼验收</h3>
+    <p>用户亲手播放样片 → 问题单.md（不过 → 打回③重做）</p>
+  </div>
+
+  <!-- Step 5 -->
+  <div class="node node--main" style="left:340px; top:910px; width:520px; height:80px;">
+    <h3><i data-lucide="package"></i>⑤ 出厂</h3>
+    <p>序列帧 + 字幕 + 配乐 → DaVinci（无界面，脚本口操作）</p>
+    <p style="margin-top:4px;">→ 成片 MP4（竖屏 1080×1920）+ 发布包.md</p>
+  </div>
+
+  <!-- Publish -->
+  <div class="node node--main" style="left:340px; top:1030px; width:520px; height:64px;">
+    <h3><i data-lucide="upload"></i>发布与回写</h3>
+    <p>用户发布 → 复盘.md → 写回 memory/ 与 skills/（下一集只改一处）</p>
+  </div>
+
+  <!-- Foundation -->
+  <div class="foundation-wrap" style="left:70px; top:1130px; width:1060px; height:80px;">
+    <div class="chip"><b>memory/</b>决策 · 教训 · TODO</div>
+    <div class="chip"><b>skills/</b>五步流水线手册</div>
+    <div class="chip"><b>git 存档</b>每一步可回退</div>
+    <div class="chip"><b>坚果云同步</b>跨机器同步</div>
+  </div>
+
+  <!-- Edges (SVG overlay) -->
+  <svg class="edges" width="1200" height="1226">
+    <defs>
+      <marker id="am" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path class="arrow-main" d="M0,0 L9,4.5 L0,9 Z"></path></marker>
+      <marker id="ag" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path class="arrow-grey" d="M0,0 L9,4.5 L0,9 Z"></path></marker>
+      <marker id="ad" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path class="arrow-dash" d="M0,0 L9,4.5 L0,9 Z"></path></marker>
+    </defs>
+
+    <!-- actors loop -->
+    <path class="edge-grey" d="M520,53 L680,53" marker-end="url(#ag)" marker-start="url(#ag)"></path>
+
+    <!-- raw -> step1 -->
+    <path class="edge-grey" d="M230,196 L230,222 L420,222 L420,250" marker-end="url(#ag)"></path>
+    <path class="edge-grey" d="M970,196 L970,222 L780,222 L780,250" marker-end="url(#ag)"></path>
+
+    <!-- grain -> main branch (long supply line, routed via left margin) -->
+    <path class="edge-grey" d="M600,196 L600,212 L128,212 L128,660 L90,660" marker-end="url(#ag)"></path>
+
+    <!-- step1 -> step2 -->
+    <path class="edge-main" d="M600,314 L600,350" marker-end="url(#am)"></path>
+    <!-- step2 -> gate -->
+    <path class="edge-main" d="M600,414 L600,450" marker-end="url(#am)"></path>
+
+    <!-- gate -> main branch -->
+    <path class="edge-main" d="M420,546 C420,584 320,584 320,620" marker-end="url(#am)"></path>
+    <!-- gate -> sec branch -->
+    <path class="edge-grey" d="M780,546 C780,584 860,584 860,620" marker-end="url(#ag)"></path>
+
+    <!-- main branch -> step4 -->
+    <path class="edge-main" d="M320,752 L320,778 L600,778 L600,800" marker-end="url(#am)"></path>
+    <!-- sec branch -> step4 -->
+    <path class="edge-grey" d="M860,752 L860,790 L650,790 L650,800" marker-end="url(#ag)"></path>
+
+    <!-- step4 -> step5 -->
+    <path class="edge-main" d="M600,870 L600,910" marker-end="url(#am)"></path>
+
+    <!-- feedback: step4 -> back to step3 -->
+    <path class="edge-dash" d="M860,835 L1155,835 L1155,578 L648,578" marker-end="url(#ad)"></path>
+
+    <!-- step5 -> publish -->
+    <path class="edge-main" d="M600,990 L600,1030" marker-end="url(#am)"></path>
+    <!-- publish -> foundation -->
+    <path class="edge-main" d="M600,1094 L600,1130" marker-end="url(#am)"></path>
+  </svg>
+
+  <!-- Edge labels -->
+  <div class="elabel" style="left:600px; top:36px;">指令 / 汇报</div>
+  <div class="elabel" style="left:325px; top:212px;">书稿·史料核验</div>
+  <div class="elabel" style="left:878px; top:212px;">地标坐标（17点）</div>
+  <div class="elabel" style="left:170px; top:420px; text-align:left;">画面原料：DEM·卫星图·<br>矢量·天气</div>
+  <div class="elabel elabel-main" style="left:665px; top:332px;">事实卡.md</div>
+  <div class="elabel elabel-main" style="left:665px; top:432px;">文案+分镜</div>
+  <div class="elabel elabel-main" style="left:400px; top:584px;">配方表+预演板<br>（锁版签名）</div>
+  <div class="elabel" style="left:800px; top:584px;">配方表参数</div>
+  <div class="elabel elabel-main" style="left:470px; top:768px;">序列帧PNG（竖屏1080×1920）</div>
+  <div class="elabel" style="left:760px; top:800px;">横屏空镜（备用）</div>
+  <div class="elabel elabel-main" style="left:670px; top:890px;">问题单：通过</div>
+  <div class="elabel elabel-dash" style="left:1155px; top:706px; writing-mode:vertical-rl;">不过 → 打回③重做</div>
+  <div class="elabel elabel-main" style="left:695px; top:1010px;">成片MP4+发布包.md</div>
+  <div class="elabel elabel-main" style="left:710px; top:1112px;">复盘回写（下集只改一处）</div>
+
+</div>
+</div>
+
+<p class="footnote">
+现状注记（截至 2026-10-15，见项目架构图.md）：自建引擎 Blender 待装机、DaVinci 待定位；粮库中 GeoNames 已入账可用，DEM / Sentinel-2 / 水系仍待下载（试水暂缓）；新增 ADR-013（剖面=引擎正交侧视）、ADR-014（配音=亲口念 / 分层EXR / 思源字体）。母版 KML 是全项目唯一坐标来源，17 个地标，改路线只改这一个文件。
+</p>
+
+<script>
+  lucide.createIcons();
+</script>
+
+
+</body></html>
