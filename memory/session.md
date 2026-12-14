@@ -1,27 +1,27 @@
 # 最近一次工作记录
 
 ## 交接
-- 上次做到：目标机=本机跑通 preflight+benchmark（Blender 5.2.2/EEVEE/RTX 2050；草稿 300 帧 96.8s）；01 开场拆 `01a_静止`+`01b_俯冲` 并导出；重写 `分集/01_开场/分镜.md`；新增 `video-review` skill。
-- 下一步：审 01 节拍/镜头单（10 拍/12 镜/240s）；补“开场示意图层”坐标；01 事实卡补 F-##；GES 试跑 B（07）未做。
-- 悬着：01a/01b 待用户最终验收；旧 `视频制作/01_开场.esp` 已废弃未删；`视频制作/CLAUDE.md` 同步 12 组待核；本机缺独立 ffmpeg/ffprobe；旧版 03 删除仍等一句话。
+- 上次做到：核对本地/远端同步——分支 HEAD 一致但 12-04 以来 83 个文件全未提交；分两提交入库（`02ba95f` 多主题搬迁+引擎文档拆分、`4b2fdb4` 01 工作纸），再补 `.gitignore`、清 `.pyc` 索引、归档社区对比稿（`6cc91ea`、`5cb000d`）；`make_video_assets.py verify` PASS 退出码 0。
+- 下一步：审 01 节拍/镜头单（10 拍/12 镜/240s）；补“开场示意图层”坐标；01 事实卡补 F-##；修 `工具箱/导出镜头参数.py` 的 `route.highlight`/`marker` 硬编码。
+- 悬着：01a/01b 待用户最终验收；`主题/…/视频制作/01_开场.esp`（旧整段）是否删；原版 03 删除等一句话；本机缺独立 ffmpeg/ffprobe；GES 试跑 B（07）未做。
 
-## 会话 2026-12-02（目标机基准 + GES 01 拆段 + 分镜重写 + 验片 skill）
+## 会话 2026-12-14（远端同步核查 + 积压入库）
 ### 做了什么
-- 目标机确认=本机；Blender 5.2.2 在 `D:\blender\blender-5.2.2-windows-x64\blender.exe`，引擎 `BLENDER_EEVEE`；preflight 出 `evidence/trackA_preflight.json`。
-- 修 `引擎/benchmark.ps1`：UTF-8 BOM（PowerShell 5.1 中文路径乱码）+ `ErrorActionPreference=Continue` + Tee 后 `Out-Host`（不再把 Blender 警告塞进结果数组）；重跑出干净的 `evidence/render_benchmark.json`（4 阶段全 exit 0）。
-- 基准数字：草稿 300 帧 96.8s（0.32s/帧）；正式 10 帧 14.3s（渲染约 0.8s/帧，外推全片 4~5 分钟）。
-- GES 01 按用户拍板拆段：`01a_开场静止`（1.5s、北朝上、真静止）+ `01b_开场俯冲`（6.5s、6° 小俯角、末端分兵点居中）；`generate`+`generate-kml`+`verify` PASS（13 片段）。
-- 用户导出到 `样片/`；抽帧确认：01a 真静止、01b 结尾分兵点居中；遗留：01b 开头两个长标签重叠、硬切方向跳变、结尾无停留。
-- 对照 `分集/01_开场/文案.md` 发现根本问题：8 秒动画交代不清 420 字/约 2 分钟文案（缺东边已占区、2,200km 尺度、北上路线、迭山、三条老路、大理奇路）。
-- 重写 `分集/01_开场/分镜.md`：节拍表 10 拍 + 镜头单 12 镜（合计 240s；口播约 110s，其余为地图停顿），并列出资产缺口与旧版差异。
-- 新增 `.claude/skills/video-review/SKILL.md`（AI 验片：读五张纸→抽帧→四查→判层→复验），挂到 `video-pipeline` 第 4 步。
+- 用户问“远端和本地是否同步”。查得：`origin/master` 与本地 `master` 同为 `541ebba`（0/0），但工作区 18 改 / 65 删 / 24 新增，即内容层面完全没上远端。
+- 逐字节核对 65 个“删除”：全部是搬进 `主题/中央帝国的军事密码/` 的改名（57 项被 git 识别为 rename），唯 `分集/01_开场/分镜.md` 有真实内容重写；`引擎/风格卡.md`+`风格圣经.md` 为有意拆分（通用→引擎/风格方法论.md，实例→主题/风格卡实例.md），内容未丢。
+- 分两提交推送：
+  - `02ba95f` 多主题分层落地：母版/视频制作/分集/输出/素材搬入主题目录，clips.py 下沉，引擎文档拆通用/实例，脚本改读 `GEO_THEME`。
+  - `4b2fdb4` 01 开场工作纸：拆拍后分镜重写（10 拍/12 镜/240 秒）。
+- `.gitignore` 增 `.omo/`、`evidence/`、`向东看大海.mp4`（`6cc91ea`）。
+- `.pyc` 移出索引；`cryptic-dancing-crescent.md` 判定保留，改名 `社区项目对比与适配器边界.md` 并加 ADR-016 归档说明（`5cb000d`）。
+- 推送前跑 `python make_video_assets.py verify` → 13 片段全一致，PASS。
+- 收工核一致性：`CLAUDE.md` 与 `AGENTS.md` 逐字一致；CLAUDE.md 中 L2 路径已指向 `主题/` 下。
 
-### 用户状态
-- 已确认：目标机=本机；01 开场拆两段；俯冲加 5°~8° 小俯角；先做 skill。
-- 待用户：审 01 节拍表/镜头单（240s 还是 120s）；01a/01b 最终验收；旧 01 文件是否删；GES 试跑 B 时间。
+### 结果
+- 本地与远端同步（0/0），工作区干净；仓库内不再跟踪 `.pyc`；本地缓存/停用留痕/来路不明素材不再出现在 status。
+- 用户验收：全部通过（2026-12-14）。
 
 ### 给下一个 AI
-- 验片先读 `分集/XX/` 五张纸，按文案节拍对画面；不要只看画面好不好看。
-- GES 的 pan 在路点上取“下一段航向”，静态 hold 会被带走；定场要拆段或显式航向。
-- 01a/01b 只是 B-roll；整集按新分镜补示意图层/Blender 3D；母版不动。
-- 相关：`evidence/render_benchmark.json` / `分集/01_开场/分镜.md` / `.claude/skills/video-review/SKILL.md` / `memory/decisions.md` ADR-017/018
+- “查同步”必须同时看 `git rev-list --left-right --count`（提交层）和 `git status`（内容层），HEAD 一致不代表工作区已上云。
+- 用户的 `.mp4` 大文件不进仓库；`evidence/` 按 2026-12-10 决定已停用留痕，不要再往仓库加。
+- 相关：`社区项目对比与适配器边界.md` / `memory/TODO.md` / `memory/feedback.md` 教训-011 / 提交 `02ba95f`、`4b2fdb4`、`6cc91ea`、`5cb000d` / 会话 2026-12-14

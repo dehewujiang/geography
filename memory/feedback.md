@@ -65,3 +65,9 @@
 - 根因：PS 5.1 按 ANSI/GBK 解码无 BOM 的 UTF-8 脚本；`$ErrorActionPreference=Stop` + 原生 stderr 又把警告当致命错误
 - 固化：含中文路径的 .ps1 存 UTF-8 BOM；原生命令 stderr 用 `Continue` + `2>&1 | Tee | Out-Host`，最后按 `$LASTEXITCODE` 判失败
 - 同类工作提前注意：本机=目标机，PowerShell 5.1 与 pwsh 都要能跑；先跑最小命令验证编码
+
+## 教训-011：远端分支一致 ≠ 内容已同步；积压提交会滚成 83 个文件（2026-12-14）
+- 案例：用户问“远端和本地是否同步”，只查到 HEAD 相同（0/0）就差点回“同步”；实际工作区 83 个文件（12-04 起）从未提交，远端完全没有这批工作
+- 根因：12-04 多主题搬迁做完没提交，之后一直在同一台机器上继续做，风险没暴露；`git rev-list --left-right --count` 只回答提交层
+- 固化：查同步必须两条一起看——`git rev-list --left-right --count origin/master...HEAD`（提交层）+ `git status`（内容层）；收工/换机前先看 `git status`，有实质改动就提交推送（用户点头）
+- 同类工作提前注意：批量文件操作（搬家/改名）做完立刻提交，别等“全部做完”再一起交——否则 rename 检测、回退和 review 都会变难
